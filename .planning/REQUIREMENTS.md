@@ -74,32 +74,32 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| NAVG-01 | — | Pending |
-| NAVG-02 | — | Pending |
-| SCAN-01 | — | Pending |
-| SCAN-02 | — | Pending |
-| SCAN-03 | — | Pending |
-| SCAN-04 | — | Pending |
-| SCAN-05 | — | Pending |
-| SORT-01 | — | Pending |
-| SORT-02 | — | Pending |
-| SORT-03 | — | Pending |
-| SELC-01 | — | Pending |
-| SELC-02 | — | Pending |
-| SELC-03 | — | Pending |
-| DELT-01 | — | Pending |
-| DELT-02 | — | Pending |
-| DELT-03 | — | Pending |
-| DELT-04 | — | Pending |
-| DELT-05 | — | Pending |
-| SAFE-01 | — | Pending |
-| SAFE-02 | — | Pending |
+| NAVG-01 | Phase 2 | Pending |
+| NAVG-02 | Phase 2 | Pending |
+| SCAN-01 | Phase 2 | Pending |
+| SCAN-02 | Phase 2 | Pending |
+| SCAN-03 | Phase 2 | Pending |
+| SCAN-04 | Phase 1 | Pending |
+| SCAN-05 | Phase 1 | Pending |
+| SORT-01 | Phase 2 | Pending |
+| SORT-02 | Phase 2 | Pending |
+| SORT-03 | Phase 2 | Pending |
+| SELC-01 | Phase 3 | Pending |
+| SELC-02 | Phase 3 | Pending |
+| SELC-03 | Phase 3 | Pending |
+| DELT-01 | Phase 3 | Pending |
+| DELT-02 | Phase 3 | Pending |
+| DELT-03 | Phase 3 | Pending |
+| DELT-04 | Phase 3 | Pending |
+| DELT-05 | Phase 3 | Pending |
+| SAFE-01 | Phase 1 | Pending |
+| SAFE-02 | Phase 1 | Pending |
 
 **Coverage:**
 - v1 requirements: 20 total
-- Mapped to phases: 0
-- Unmapped: 20 ⚠️
+- Mapped to phases: 20
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-24*
-*Last updated: 2026-02-24 after initial definition*
+*Last updated: 2026-02-24 after roadmap creation — all 20 requirements mapped*
