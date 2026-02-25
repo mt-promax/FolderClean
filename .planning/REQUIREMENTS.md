@@ -15,8 +15,8 @@
 - [ ] **SCAN-01**: Tree view displays folder size per node
 - [ ] **SCAN-02**: Tree view displays file count per node
 - [ ] **SCAN-03**: Tree view displays last modified date and time per folder
-- [ ] **SCAN-04**: Progress indicator is shown while scanning is in progress
-- [ ] **SCAN-05**: Folder sizes update progressively in real-time as the scan proceeds
+- [x] **SCAN-04**: Progress indicator is shown while scanning is in progress
+- [x] **SCAN-05**: Folder sizes update progressively in real-time as the scan proceeds
 
 ### Sorting
 
@@ -41,7 +41,7 @@
 ### Safety
 
 - [ ] **SAFE-01**: Protected system paths (e.g. C:\Windows, C:\Program Files, C:\Users\[user]\AppData) cannot be selected for deletion
-- [ ] **SAFE-02**: Access and permission errors during scan are handled gracefully — affected folders are skipped with a visible indicator, not a crash
+- [x] **SAFE-02**: Access and permission errors during scan are handled gracefully — affected folders are skipped with a visible indicator, not a crash
 
 ## v2 Requirements
 
@@ -79,8 +79,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SCAN-01 | Phase 2 | Pending |
 | SCAN-02 | Phase 2 | Pending |
 | SCAN-03 | Phase 2 | Pending |
-| SCAN-04 | Phase 1 | Pending |
-| SCAN-05 | Phase 1 | Pending |
+| SCAN-04 | Phase 1 | Complete |
+| SCAN-05 | Phase 1 | Complete |
 | SORT-01 | Phase 2 | Pending |
 | SORT-02 | Phase 2 | Pending |
 | SORT-03 | Phase 2 | Pending |
@@ -93,7 +93,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DELT-04 | Phase 3 | Pending |
 | DELT-05 | Phase 3 | Pending |
 | SAFE-01 | Phase 1 | Pending |
-| SAFE-02 | Phase 1 | Pending |
+| SAFE-02 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 20 total
