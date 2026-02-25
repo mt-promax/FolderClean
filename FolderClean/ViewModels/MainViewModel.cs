@@ -120,4 +120,29 @@ public partial class MainViewModel : ObservableObject
             _ => $"{bytes / 1_073_741_824.0:F2} GB"
         };
     }
+
+    /// <summary>
+    /// Builds a list of FolderNode instances from a completed ScanResult.
+    /// Called after StartScanAsync completes. Phase 2 will wire this into
+    /// the TreeView ItemsSource; in Phase 1 it confirms the safety layer fires.
+    ///
+    /// For each denied path from the scan result, creates a FolderNode with
+    /// IsAccessDenied = true (SAFE-02 visible indicator).
+    /// For each normal path, creates a FolderNode and SafetyService evaluates
+    /// IsProtected at creation time (SAFE-01 layer 1).
+    /// </summary>
+    internal static IReadOnlyList<FolderNode> BuildFolderNodes(
+        IEnumerable<string> scannedPaths,
+        IEnumerable<string> deniedPaths)
+    {
+        var nodes = new List<FolderNode>();
+
+        foreach (var path in scannedPaths)
+            nodes.Add(FolderNode.Create(path));
+
+        foreach (var denied in deniedPaths)
+            nodes.Add(FolderNode.CreateDenied(denied));
+
+        return nodes;
+    }
 }
