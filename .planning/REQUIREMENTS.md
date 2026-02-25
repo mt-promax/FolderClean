@@ -40,7 +40,7 @@
 
 ### Safety
 
-- [ ] **SAFE-01**: Protected system paths (e.g. C:\Windows, C:\Program Files, C:\Users\[user]\AppData) cannot be selected for deletion
+- [x] **SAFE-01**: Protected system paths (e.g. C:\Windows, C:\Program Files, C:\Users\[user]\AppData) cannot be selected for deletion
 - [x] **SAFE-02**: Access and permission errors during scan are handled gracefully — affected folders are skipped with a visible indicator, not a crash
 
 ## v2 Requirements
@@ -92,7 +92,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DELT-03 | Phase 3 | Pending |
 | DELT-04 | Phase 3 | Pending |
 | DELT-05 | Phase 3 | Pending |
-| SAFE-01 | Phase 1 | Pending |
+| SAFE-01 | Phase 1 | Complete |
 | SAFE-02 | Phase 1 | Complete |
 
 **Coverage:**

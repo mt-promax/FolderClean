@@ -12,7 +12,7 @@ Three phases that follow the hard dependency chain identified in research: safet
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Async scan engine, safety layer, and long-path-aware project scaffold
+- [x] **Phase 1: Foundation** - Async scan engine, safety layer, and long-path-aware project scaffold
 - [ ] **Phase 2: Browse & Scan** - Folder picker, collapsible tree view with real-time size data, and sorting
 - [ ] **Phase 3: Select & Delete** - Checkbox multi-select with tri-state propagation, batch deletion, and error reporting
 
@@ -59,6 +59,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/3 | In Progress|  |
+| 1. Foundation | 3/3 | Complete | 2026-02-25 |
 | 2. Browse & Scan | 0/TBD | Not started | - |
 | 3. Select & Delete | 0/TBD | Not started | - |

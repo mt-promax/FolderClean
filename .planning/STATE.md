@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 1 of 3 (Foundation)
-Plan: 2 of 3 in current phase
-Status: In progress
-Last activity: 2026-02-25 — Plan 01-02 complete; background directory scanner with IProgress<T>, ScanService, and full MainViewModel wiring
+Plan: 3 of 3 in current phase
+Status: Phase complete
+Last activity: 2026-02-25 — Plan 01-03 complete; SafetyService denylist, FolderNode model with protection state, and BuildFolderNodes integration method
 
-Progress: [██░░░░░░░░] 20%
+Progress: [███░░░░░░░] 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
+- Total plans completed: 3
 - Average duration: 4 min
-- Total execution time: 0.13 hours
+- Total execution time: 0.18 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 2/3 done | 8 min | 4 min |
+| 01-foundation | 3/3 done | 11 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 5 min
+- Last 5 plans: 3 min, 5 min, 3 min
 - Trend: stable
 
 *Updated after each plan completion*
@@ -53,6 +53,11 @@ Recent decisions affecting current work:
 - [01-02]: 50-folder throttle — prevents message pump flooding; at 100k folders yields ~2k marshal operations instead of 100k
 - [01-02]: RecurseSubdirectories=false on EnumerateDirectories — required for per-directory catch blocks and DeniedPaths collection
 - [01-02]: Final IsComplete=true report fires unconditionally — ViewModel always receives completion signal even on empty directories
+- [01-03]: Exact-path equality (Contains) not prefix matching (StartsWith) — C:\Windows protected; C:\Windows\System32 is not
+- [01-03]: Denylist resolved at static class initialization — no per-call overhead, works regardless of drive letter
+- [01-03]: AppData parent (C:\Users\[user]\AppData) protected by walking up from SpecialFolder.ApplicationData via Directory.GetParent
+- [01-03]: Hardcoded C:\ fallbacks added for server SKUs where SpecialFolder returns empty string
+- [01-03]: BuildFolderNodes is internal static — directly testable without instantiating MainViewModel
 
 ### Pending Todos
 
@@ -65,5 +70,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 01-02-PLAN.md — ScanProgressReport, ScanService, and full MainViewModel scan wiring all committed
+Stopped at: Completed 01-03-PLAN.md — SafetyService, FolderNode model, and BuildFolderNodes all committed; Phase 1 Foundation complete
 Resume file: None
