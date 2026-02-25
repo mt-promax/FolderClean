@@ -78,7 +78,7 @@ Each task was committed atomically:
 4. **Task 4: Create MainViewModel with observable properties and command stubs** - `bc69373` (feat)
 5. **Task 5: Replace MainWindow.xaml and code-behind with empty-state layout and status bar** - `82f5ce8` (feat)
 
-**Plan metadata:** (docs commit follows)
+**Plan metadata:** `e8f76a6` (docs: complete plan)
 
 ## Files Created/Modified
 - `FolderClean/FolderClean.csproj` - .NET 9 WPF project, CommunityToolkit.Mvvm 8.3.2, app.manifest reference
