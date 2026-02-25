@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FolderClean.Models;
+using FolderClean.Services;
 
 namespace FolderClean.ViewModels;
 
@@ -7,16 +9,13 @@ public partial class MainViewModel : ObservableObject
 {
     // ── State flags ─────────────────────────────────────────────────────────
 
-    /// <summary>True when no scan has been initiated. Controls empty-state visibility.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsTreeVisible))]
     private bool _isEmptyState = true;
 
-    /// <summary>True while a scan is running. Controls Cancel button visibility.</summary>
     [ObservableProperty]
     private bool _isScanning;
 
-    /// <summary>True during the initialization phase before the first folder arrives.</summary>
     [ObservableProperty]
     private bool _isSpinnerVisible;
 
@@ -25,33 +24,100 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private string _statusText = string.Empty;
 
+    // ── Denied paths collected during last scan ──────────────────────────────
+
+    private IReadOnlyList<string> _lastDeniedPaths = Array.Empty<string>();
+
     // ── Computed properties ──────────────────────────────────────────────────
 
-    /// <summary>True once a scan has started. Drives tree area visibility (Phase 2).</summary>
     public bool IsTreeVisible => !IsEmptyState;
 
     // ── Commands ─────────────────────────────────────────────────────────────
 
     /// <summary>
-    /// Stub — Phase 2 will open the folder picker dialog here.
-    /// The command must be present now so XAML binding compiles.
+    /// Stub — Phase 2 opens folder picker dialog then calls StartScanAsync.
     /// </summary>
     [RelayCommand]
     private void BrowseFolder()
     {
-        // TODO Phase 2: open FolderBrowserDialog, then call StartScan
+        // TODO Phase 2: open FolderBrowserDialog, then invoke StartScanCommand.Execute(selectedPath)
     }
 
     /// <summary>
-    /// Stub — Plan 02 of this phase wires the full async scan body.
+    /// Launches a background directory scan.
+    /// Progress&lt;T&gt; MUST be constructed here (on the UI thread) so it captures
+    /// WPF's SynchronizationContext and auto-marshals callbacks to the UI thread.
     /// IncludeCancelCommand = true auto-generates StartScanCancelCommand.
     /// </summary>
     [RelayCommand(IncludeCancelCommand = true)]
-    private async System.Threading.Tasks.Task StartScanAsync(
-        string rootPath,
-        System.Threading.CancellationToken token)
+    private async Task StartScanAsync(string rootPath, CancellationToken token)
     {
-        // TODO Plan 02: full implementation
-        await System.Threading.Tasks.Task.CompletedTask;
+        IsEmptyState = false;
+        IsScanning = true;
+        IsSpinnerVisible = true;
+        StatusText = "Initializing scan...";
+        _lastDeniedPaths = Array.Empty<string>();
+
+        // CRITICAL: Progress<T> constructed on the UI thread here.
+        // Do NOT move this inside Task.Run — it must capture WPF SynchronizationContext.
+        var progress = new Progress<ScanProgressReport>(OnProgressReceived);
+
+        try
+        {
+            var result = await Task.Run(
+                () => ScanService.Scan(rootPath, progress, token),
+                token);
+
+            _lastDeniedPaths = result.DeniedPaths;
+        }
+        catch (OperationCanceledException)
+        {
+            StatusText = "Scan cancelled.";
+        }
+        catch (Exception ex)
+        {
+            StatusText = $"Scan error: {ex.Message}";
+        }
+        finally
+        {
+            IsScanning = false;
+            IsSpinnerVisible = false;
+        }
+    }
+
+    /// <summary>
+    /// Invoked on the UI thread (via Progress&lt;T&gt; marshaling) for each progress report.
+    /// Handles the spinner-to-counter transition and the final completion summary.
+    /// </summary>
+    private void OnProgressReceived(ScanProgressReport report)
+    {
+        // Spinner-to-counter transition:
+        // Spinner is shown until the first folder arrives (FolderCount >= 1).
+        if (report.FolderCount >= 1 && IsSpinnerVisible)
+        {
+            IsSpinnerVisible = false;
+        }
+
+        if (report.IsComplete)
+        {
+            StatusText = $"Scan complete \u2014 {report.FolderCount:N0} folders, {FormatSize(report.TotalBytes)}";
+        }
+        else
+        {
+            StatusText = $"Scanned {report.FolderCount:N0} folders...";
+        }
+    }
+
+    // ── Helpers ──────────────────────────────────────────────────────────────
+
+    private static string FormatSize(long bytes)
+    {
+        return bytes switch
+        {
+            < 1_024 => $"{bytes} B",
+            < 1_048_576 => $"{bytes / 1_024.0:F1} KB",
+            < 1_073_741_824 => $"{bytes / 1_048_576.0:F1} MB",
+            _ => $"{bytes / 1_073_741_824.0:F2} GB"
+        };
     }
 }
