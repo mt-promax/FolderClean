@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** Select multiple folders at once and delete them in one action — eliminating the tedium of removing them one by one through File Explorer.
-**Current focus:** Phase 2 — Browse & Scan
+**Current focus:** Phase 3 — Select & Delete
 
 ## Current Position
 
-Phase: 2 of 3 (Browse & Scan)
-Plan: 4 of 4 in current phase
-Status: Awaiting human verification (checkpoint)
-Last activity: 2026-02-25 — Plan 02-04 auto task complete: App.xaml column width resources (ColNameMinWidth/ColSizeWidth/ColFilesWidth/ColModifiedWidth) + MainWindow.xaml full TreeListView layout with 4-column header, HierarchicalDataTemplate, WPF virtualization, Segoe MDL2 lock overlay, and Pause/Resume/Cancel status bar. Awaiting user verification checkpoint.
+Phase: 3 of 3 (Select & Delete)
+Plan: 0 of ? in current phase
+Status: Phase 2 complete — ready to plan Phase 3
+Last activity: 2026-02-26 — Phase 2 verified and committed. UAT fixes applied: column alignment (HorizontalContentAlignment=Stretch), cancel button (manual CTS), size display (0 B), Type column, Browse toolbar button. Resizable columns deferred to Phase 3.
 
-Progress: [███████░░░] 65%
+Progress: [██████████░░░░] 70%
 
 ## Performance Metrics
 
@@ -90,6 +90,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-02-25
-Stopped at: Session resumed — at human-verify checkpoint for 02-04. User must run the app to visually confirm the TreeListView, then approve to complete Phase 2.
-Resume file: .planning/phases/02-browse-and-scan/.continue-here.md
+Last session: 2026-02-26
+Stopped at: Phase 2 complete and committed. Ready to plan Phase 3 (Select & Delete).
+Resume file: none
