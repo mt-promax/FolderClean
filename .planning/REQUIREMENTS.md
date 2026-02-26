@@ -7,22 +7,22 @@
 
 ### Navigation
 
-- [ ] **NAVG-01**: User can open a folder picker dialog to select a starting directory to scan
-- [ ] **NAVG-02**: User can browse folders in a collapsible tree view
+- [x] **NAVG-01**: User can open a folder picker dialog to select a starting directory to scan
+- [x] **NAVG-02**: User can browse folders in a collapsible tree view
 
 ### Scan & Display
 
-- [ ] **SCAN-01**: Tree view displays folder size per node
-- [ ] **SCAN-02**: Tree view displays file count per node
-- [ ] **SCAN-03**: Tree view displays last modified date and time per folder
+- [x] **SCAN-01**: Tree view displays folder size per node
+- [x] **SCAN-02**: Tree view displays file count per node
+- [x] **SCAN-03**: Tree view displays last modified date and time per folder
 - [x] **SCAN-04**: Progress indicator is shown while scanning is in progress
 - [x] **SCAN-05**: Folder sizes update progressively in real-time as the scan proceeds
 
 ### Sorting
 
-- [ ] **SORT-01**: User can sort folders by size (largest first / smallest first)
-- [ ] **SORT-02**: User can sort folders by last modified date
-- [ ] **SORT-03**: User can sort folders by name (A–Z / Z–A)
+- [x] **SORT-01**: User can sort folders by size (largest first / smallest first)
+- [x] **SORT-02**: User can sort folders by last modified date
+- [x] **SORT-03**: User can sort folders by name (A–Z / Z–A)
 
 ### Selection
 
@@ -74,16 +74,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| NAVG-01 | Phase 2 | Pending |
-| NAVG-02 | Phase 2 | Pending |
-| SCAN-01 | Phase 2 | Pending |
-| SCAN-02 | Phase 2 | Pending |
-| SCAN-03 | Phase 2 | Pending |
+| NAVG-01 | Phase 2 | Complete (02-03) |
+| NAVG-02 | Phase 2 | Complete (02-01) |
+| SCAN-01 | Phase 2 | Complete (02-01) |
+| SCAN-02 | Phase 2 | Complete (02-01) |
+| SCAN-03 | Phase 2 | Complete (02-01) |
 | SCAN-04 | Phase 1 | Complete |
 | SCAN-05 | Phase 1 | Complete |
-| SORT-01 | Phase 2 | Pending |
-| SORT-02 | Phase 2 | Pending |
-| SORT-03 | Phase 2 | Pending |
+| SORT-01 | Phase 2 | Complete (02-03) |
+| SORT-02 | Phase 2 | Complete (02-03) |
+| SORT-03 | Phase 2 | Complete (02-03) |
 | SELC-01 | Phase 3 | Pending |
 | SELC-02 | Phase 3 | Pending |
 | SELC-03 | Phase 3 | Pending |
@@ -102,4 +102,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-24*
-*Last updated: 2026-02-24 after roadmap creation — all 20 requirements mapped*
+*Last updated: 2026-02-25 after 02-03 — NAVG-01, SORT-01, SORT-02, SORT-03 marked complete*

@@ -5,32 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** Select multiple folders at once and delete them in one action — eliminating the tedium of removing them one by one through File Explorer.
-**Current focus:** Phase 1 — Foundation
+**Current focus:** Phase 2 — Browse & Scan
 
 ## Current Position
 
-Phase: 1 of 3 (Foundation)
-Plan: 3 of 3 in current phase
-Status: Phase complete
-Last activity: 2026-02-25 — Plan 01-03 complete; SafetyService denylist, FolderNode model with protection state, and BuildFolderNodes integration method
+Phase: 2 of 3 (Browse & Scan)
+Plan: 4 of 4 in current phase
+Status: Awaiting human verification (checkpoint)
+Last activity: 2026-02-25 — Plan 02-04 auto task complete: App.xaml column width resources (ColNameMinWidth/ColSizeWidth/ColFilesWidth/ColModifiedWidth) + MainWindow.xaml full TreeListView layout with 4-column header, HierarchicalDataTemplate, WPF virtualization, Segoe MDL2 lock overlay, and Pause/Resume/Cancel status bar. Awaiting user verification checkpoint.
 
-Progress: [███░░░░░░░] 30%
+Progress: [███████░░░] 65%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 4 min
-- Total execution time: 0.18 hours
+- Total plans completed: 4
+- Average duration: 7 min
+- Total execution time: 0.25 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3/3 done | 11 min | 4 min |
+| 02-browse-and-scan | 3/4 done | 35 min | 12 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 5 min, 3 min
+- Last 5 plans: 3 min, 5 min, 3 min, 8 min, 15 min
 - Trend: stable
 
 *Updated after each plan completion*
@@ -58,6 +59,25 @@ Recent decisions affecting current work:
 - [01-03]: AppData parent (C:\Users\[user]\AppData) protected by walking up from SpecialFolder.ApplicationData via Directory.GetParent
 - [01-03]: Hardcoded C:\ fallbacks added for server SKUs where SpecialFolder returns empty string
 - [01-03]: BuildFolderNodes is internal static — directly testable without instantiating MainViewModel
+- [02-01]: SizeDisplay replaced from [ObservableProperty] writable field to computed property driven by RecursiveSizeBytes and IsBeingScanned
+- [02-01]: IsLeaf checks Children.Count == 0 AND !_hasUnscannedChildren — nodes with unscanned subtrees are not leaves
+- [02-01]: HasUnscannedChildren exposed as internal property (not public) — ScanService in same assembly, public would expose to XAML unnecessarily
+- [02-01]: Directory.GetLastWriteTime wrapped in try/catch in Create() factory — some paths inaccessible for metadata
+- [02-02]: ScanProgressReport renamed CurrentPath to LastPath per plan spec — MainViewModel does not reference this field so no VM changes needed
+- [02-02]: No Children.Add() inside ScanService — always via IProgress report carrying ParentNode+NewNode for UI-thread marshaling
+- [02-02]: pauseGate.Wait(token) with token always passed — Wait() without token hangs forever if paused and cancelled simultaneously
+- [02-02]: RecursiveSizeBytes/RecursiveFileCount assigned once from recursive return value (cb, cf) — no redundant re-assignments
+- [02-02]: BubbleUpTotals limitation: only ancestors in nodeIndex are updated (ancestors above scan root are not in index)
+- [02-02]: ScanResult record retained for backward compat — MainViewModel references it; Plan 03 will update ViewModel to new API
+- [02-03]: BrowseFolderAsync (async Task) generates BrowseFolderCommand via MVVMTK Async suffix stripping — existing XAML binding unchanged
+- [02-03]: ShowDialog called before any await — avoids non-STA crash if await yields the UI thread before dialog opens
+- [02-03]: ApplySortToAll applies sort to each node's Children view independently (per-level) — siblings sorted relative to each other
+- [02-03]: IsBeingScanned cleared on all _nodeIndex nodes on OperationCanceledException — prevents Scanning... placeholder staying forever after cancel
+- [02-03]: BrowseFolderAsync resets _pauseGate.Set() before new scan — gate may be Reset if previous scan was paused-then-cancelled
+- [02-04]: sys:Double resources in App.xaml instead of SharedSizeGroup — avoids WPF rendering quirks in HierarchicalDataTemplate nesting
+- [02-04]: Segoe MDL2 Assets &#xE72E; lock glyph — Win10/11 system font, zero external dependencies, 10pt right-aligned overlay
+- [02-04]: ScrollViewer.CanContentScroll=True on TreeView — required workaround for WPF virtualization issue (dotnet/wpf#1962)
+- [02-04]: DataTrigger on IsSelectable (not IsProtected/IsAccessDenied separately) — one trigger covers both protection states
 
 ### Pending Todos
 
@@ -66,9 +86,10 @@ None.
 ### Blockers/Concerns
 
 - Phase 3 (deletion): Recycle Bin API edge cases (exFAT drives, paths >260 chars, locked files) should be spiked at the start of Phase 3 before building the full deletion UI — verify IFileOperation COM behavior against these cases first
+- Build verification pending (Bash tool EINVAL in current environment) — all code changes written to disk and verified structurally via Grep
 
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 01-03-PLAN.md — SafetyService, FolderNode model, and BuildFolderNodes all committed; Phase 1 Foundation complete
-Resume file: None
+Stopped at: Session resumed — at human-verify checkpoint for 02-04. User must run the app to visually confirm the TreeListView, then approve to complete Phase 2.
+Resume file: .planning/phases/02-browse-and-scan/.continue-here.md

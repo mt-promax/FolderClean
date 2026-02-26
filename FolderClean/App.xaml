@@ -1,8 +1,15 @@
 <Application x:Class="FolderClean.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+        <!-- ColNameMinWidth: double — used for MinWidth (double property, safe) -->
+        <sys:Double x:Key="ColNameMinWidth">200</sys:Double>
+        <!-- ColSizeWidth/ColFilesWidth/ColModifiedWidth hardcoded in MainWindow.xaml:
+             sys:Double cannot be used for ColumnDefinition.Width (GridLength property) —
+             WPF SetValue does not apply TypeConverter for StaticResource values. -->
     </Application.Resources>
 </Application>

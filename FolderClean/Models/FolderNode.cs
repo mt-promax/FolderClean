@@ -1,3 +1,5 @@
+using System.Collections.ObjectModel;
+using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using FolderClean.Services;
 
@@ -28,9 +30,51 @@ public partial class FolderNode : ObservableObject
     [ObservableProperty]
     private long _sizeBytes;
 
-    /// <summary>Human-readable size string, e.g. "48.2 MB". Updated when SizeBytes changes.</summary>
+    // ── Tree structure ────────────────────────────────────────────────────────
+
     [ObservableProperty]
-    private string _sizeDisplay = string.Empty;
+    private ObservableCollection<FolderNode> _children = new();
+
+    /// <summary>
+    /// True when this node has subdirectories that were not scanned
+    /// in the initial shallow pass (depth limit reached). Used to correctly compute
+    /// IsLeaf — a node is not a leaf if it has unscanned children even if Children is empty.
+    /// </summary>
+    private bool _hasUnscannedChildren;
+
+    // ── Recursive totals (set by ScanService depth-first walk) ───────────────
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SizeDisplay))]
+    private long _recursiveSizeBytes;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FileCountDisplay))]
+    private int _recursiveFileCount;
+
+    /// <summary>Direct (non-recursive) file count for this directory level only.</summary>
+    [ObservableProperty]
+    private int _ownFileCount;
+
+    // ── Metadata ──────────────────────────────────────────────────────────────
+
+    [ObservableProperty]
+    private DateTime _lastModified;
+
+    // ── Tree UI state ─────────────────────────────────────────────────────────
+
+    /// <summary>Two-way bound to TreeViewItem.IsExpanded.</summary>
+    [ObservableProperty]
+    private bool _isExpanded;
+
+    /// <summary>
+    /// True while ScanService is computing this node's subtree.
+    /// Drives "Scanning..." placeholder in SizeDisplay and FileCountDisplay.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SizeDisplay))]
+    [NotifyPropertyChangedFor(nameof(FileCountDisplay))]
+    private bool _isBeingScanned;
 
     // ── Protection state (SAFE-01) ────────────────────────────────────────────
 
@@ -75,6 +119,41 @@ public partial class FolderNode : ObservableObject
         _         => string.Empty
     };
 
+    // ── Display properties (computed — update automatically via NotifyPropertyChangedFor) ──
+
+    /// <summary>Human-readable recursive size, or "Scanning..." while computing.</summary>
+    public string SizeDisplay => IsBeingScanned ? "Scanning..." : FormatSize(RecursiveSizeBytes);
+
+    /// <summary>Recursive file count formatted with thousands separator, or "Scanning...".</summary>
+    public string FileCountDisplay => IsBeingScanned ? "Scanning..." : RecursiveFileCount.ToString("N0");
+
+    /// <summary>Last modified date/time in short format, or empty if not yet set.</summary>
+    public string LastModifiedDisplay => LastModified == default ? string.Empty : LastModified.ToString("g");
+
+    /// <summary>Human-readable type label shown in the Type column.</summary>
+    public string TypeDisplay => "Folder";
+
+    /// <summary>
+    /// True when this node has no subfolders at all (not just unloaded ones).
+    /// WPF TreeViewItem hides the expand toggle automatically when HasItems is false.
+    /// HasItems is false when Children is empty — this property tracks the same state
+    /// for explicit binding if needed.
+    /// </summary>
+    public bool IsLeaf => Children.Count == 0 && !_hasUnscannedChildren;
+
+    // ── Internal accessors ────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Set by ScanService when this node has subdirectories that were not scanned
+    /// in the initial shallow pass (depth limit reached). Used to correctly compute
+    /// IsLeaf — a node is not a leaf if it has unscanned children even if Children is empty.
+    /// </summary>
+    internal bool HasUnscannedChildren
+    {
+        get => _hasUnscannedChildren;
+        set => _hasUnscannedChildren = value;
+    }
+
     // ── Factory methods ───────────────────────────────────────────────────────
 
     /// <summary>
@@ -83,13 +162,16 @@ public partial class FolderNode : ObservableObject
     /// </summary>
     public static FolderNode Create(string path, long sizeBytes = 0)
     {
+        DateTime lastModified = default;
+        try { lastModified = Directory.GetLastWriteTime(path); } catch { }
+
         return new FolderNode
         {
             Path = SafetyService.Normalize(path),
             SizeBytes = sizeBytes,
-            SizeDisplay = FormatSize(sizeBytes),
             IsProtected = SafetyService.IsProtected(path),
-            IsAccessDenied = false
+            IsAccessDenied = false,
+            LastModified = lastModified
         };
     }
 
@@ -103,7 +185,6 @@ public partial class FolderNode : ObservableObject
         {
             Path = SafetyService.Normalize(path),
             SizeBytes = 0,
-            SizeDisplay = string.Empty,
             IsProtected = false,
             IsAccessDenied = true
         };
@@ -111,7 +192,7 @@ public partial class FolderNode : ObservableObject
 
     private static string FormatSize(long bytes) => bytes switch
     {
-        0               => string.Empty,
+        0               => "0 B",
         < 1_024         => $"{bytes} B",
         < 1_048_576     => $"{bytes / 1_024.0:F1} KB",
         < 1_073_741_824 => $"{bytes / 1_048_576.0:F1} MB",

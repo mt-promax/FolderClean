@@ -28,7 +28,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Folder size values appear and update progressively in real-time as the background scan proceeds, not only after the scan completes
   4. Folders under protected system paths (C:\Windows, C:\Program Files, user AppData) cannot be marked for deletion — attempting to select them has no effect
   5. Folders with access-denied errors during scan are skipped with a visible indicator rather than crashing or silently disappearing
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [x] 01-01-PLAN.md — WPF project scaffold, app manifest, MainWindow layout, status bar
+- [x] 01-02-PLAN.md — ScanService, ScanProgressReport, MainViewModel scan wiring
+- [x] 01-03-PLAN.md — SafetyService, FolderNode model, BuildFolderNodes integration
 
 ### Phase 2: Browse & Scan
 **Goal**: Users can open any folder, browse its full subfolder tree with size and metadata, and sort nodes to find what to delete
@@ -39,7 +44,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Each tree node displays folder size, file count, and last modified date
   3. User can collapse and expand any branch of the tree
   4. User can sort the tree by size (largest first / smallest first), by last modified date, and by name (A–Z / Z–A)
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [x] 02-01-PLAN.md — FolderNode model extensions (Children, RecursiveSizeBytes, LastModified, IsBeingScanned, display properties)
+- [x] 02-02-PLAN.md — ScanService refactor (hierarchical depth-aware scan, pause gate, ScanProgressReport extension)
+- [x] 02-03-PLAN.md — MainViewModel overhaul (BrowseFolderCommand, Pause/Resume, Sort, RootNodes, two-pass scan)
+- [~] 02-04-PLAN.md — MainWindow.xaml TreeListView layout, column headers, lock overlays, Pause/Resume buttons + visual checkpoint (auto task done; awaiting human-verify)
 
 ### Phase 3: Select & Delete
 **Goal**: Users can select multiple folders via checkboxes and batch-delete them — either to the Recycle Bin or permanently — with a confirmation step for permanent deletes and a full error report afterward
@@ -60,5 +71,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-02-25 |
-| 2. Browse & Scan | 0/TBD | Not started | - |
+| 2. Browse & Scan | 3/4 | In progress | - |
 | 3. Select & Delete | 0/TBD | Not started | - |
