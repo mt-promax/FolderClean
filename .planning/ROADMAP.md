@@ -62,6 +62,13 @@ Plans:
   3. User can send selected folders to the Recycle Bin in one action with no confirmation required
   4. User can trigger permanent delete; a confirmation dialog appears listing all selected folders with their sizes and requires explicit approval before proceeding
   5. After any batch operation completes, all per-folder outcomes (deleted / access denied / file locked) are shown in a results summary — no error silently aborts the batch mid-run
+**Plans**: 4 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — FolderNode tri-state IsChecked + DeleteResult + DeleteProgressReport models
+- [ ] 03-02-PLAN.md — DeleteService batch deletion engine (retry, deduplication, progress, VB FileIO)
+- [ ] 03-03-PLAN.md — MainViewModel delete commands, selection summary, ConfirmDeleteDialog, ErrorDetailDialog
+- [ ] 03-04-PLAN.md — MainWindow.xaml checkbox column, toolbar, summary bar, context menu + visual checkpoint
 
 ## Progress
 
@@ -72,4 +79,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-02-25 |
 | 2. Browse & Scan | 3/4 | In progress | - |
-| 3. Select & Delete | 0/TBD | Not started | - |
+| 3. Select & Delete | 0/4 | Not started | - |
