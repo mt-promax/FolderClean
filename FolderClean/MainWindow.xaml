@@ -220,6 +220,7 @@
                           VirtualizingStackPanel.IsVirtualizing="True"
                           VirtualizingStackPanel.VirtualizationMode="Recycling"
                           ScrollViewer.CanContentScroll="True"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                           BorderThickness="0">
 
                     <TreeView.ItemContainerStyle>
@@ -333,7 +334,8 @@
                                 <TextBlock Grid.Column="2"
                                            Text="{Binding FileCountDisplay}"
                                            HorizontalAlignment="Right"
-                                           Margin="0,0,8,0">
+                                           Margin="0,0,8,0"
+                                           TextTrimming="CharacterEllipsis">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Style.Triggers>
@@ -348,7 +350,8 @@
                                 <!-- Last Modified column -->
                                 <TextBlock Grid.Column="3"
                                            Text="{Binding LastModifiedDisplay}"
-                                           Margin="4,0,0,0">
+                                           Margin="4,0,0,0"
+                                           TextTrimming="CharacterEllipsis">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Style.Triggers>
@@ -363,7 +366,8 @@
                                 <!-- Type column -->
                                 <TextBlock Grid.Column="4"
                                            Text="{Binding TypeDisplay}"
-                                           Margin="4,0,0,0">
+                                           Margin="4,0,0,0"
+                                           TextTrimming="CharacterEllipsis">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Style.Triggers>
