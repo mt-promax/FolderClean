@@ -82,6 +82,9 @@ public partial class MainViewModel : ObservableObject
 
     private CancellationTokenSource? _deleteCts;
 
+    /// <summary>Last successfully opened folder path. Used by RescanCommand to re-scan without dialog.</summary>
+    private string? _currentPath;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsTreeInteractive))]
     [NotifyPropertyChangedFor(nameof(IsDeleteProgressVisible))]
@@ -92,6 +95,8 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSelection))]
     [NotifyPropertyChangedFor(nameof(SelectionSummaryText))]
+    [NotifyCanExecuteChangedFor(nameof(SendToRecycleBinCommand))]
+    [NotifyCanExecuteChangedFor(nameof(DeletePermanentlyCommand))]
     private int _selectedCount;
 
     [ObservableProperty]
@@ -170,6 +175,7 @@ public partial class MainViewModel : ObservableObject
         if (result != true) return;
 
         string selectedPath = dialog.FolderName;
+        _currentPath = selectedPath;
 
         // Reset state for new scan
         RootNodes.Clear();
@@ -254,6 +260,33 @@ public partial class MainViewModel : ObservableObject
     {
         IsRescanPromptVisible = false;
         StatusText = string.Empty;
+    }
+
+    /// <summary>
+    /// Re-scans the last opened folder without showing the Browse dialog.
+    /// Bound to the Rescan button in the post-deletion status bar prompt.
+    /// </summary>
+    [RelayCommand]
+    private async Task RescanAsync()
+    {
+        if (_currentPath is null) return;
+
+        _pauseGate.Set();
+        _scanCts?.Cancel();
+        _scanCts?.Dispose();
+
+        RootNodes.Clear();
+        _nodeIndex = null;
+        IsEmptyState = false;
+        IsPaused = false;
+        SelectedCount = 0;
+        SelectedSizeBytes = 0;
+        FailedCount = 0;
+        IsRescanPromptVisible = false;
+        _lastDeleteResults = null;
+
+        _scanCts = new CancellationTokenSource();
+        await StartScanAsync(_currentPath, _scanCts.Token);
     }
 
     [RelayCommand]

@@ -49,7 +49,7 @@
                     <!-- Rescan button: visible after deletion (IsRescanPromptVisible=true).
                          Locked decision: post-deletion prompt with Rescan or Skip choice. -->
                     <Button Content="Rescan"
-                            Command="{Binding BrowseFolderCommand}"
+                            Command="{Binding RescanCommand}"
                             Margin="8,0,4,0" Padding="8,1"
                             FontSize="11"
                             Visibility="{Binding IsRescanPromptVisible,
