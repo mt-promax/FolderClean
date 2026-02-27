@@ -32,11 +32,11 @@
 
 ### Deletion
 
-- [ ] **DELT-01**: User can send selected folders to the Recycle Bin
-- [ ] **DELT-02**: User can permanently delete selected folders
+- [x] **DELT-01**: User can send selected folders to the Recycle Bin
+- [x] **DELT-02**: User can permanently delete selected folders
 - [ ] **DELT-03**: Before permanent delete, a confirmation dialog lists all selected folders with sizes and requires explicit approval
-- [ ] **DELT-04**: Progress indicator is shown per folder during deletion
-- [ ] **DELT-05**: Deletion errors (permission denied, locked files) never pause or abort the process — all errors are collected silently and presented in a results summary only after all deletions complete
+- [x] **DELT-04**: Progress indicator is shown per folder during deletion
+- [x] **DELT-05**: Deletion errors (permission denied, locked files) never pause or abort the process — all errors are collected silently and presented in a results summary only after all deletions complete
 
 ### Safety
 
@@ -87,11 +87,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SELC-01 | Phase 3 | Complete |
 | SELC-02 | Phase 3 | Complete |
 | SELC-03 | Phase 3 | Pending |
-| DELT-01 | Phase 3 | Pending |
-| DELT-02 | Phase 3 | Pending |
+| DELT-01 | Phase 3 | Complete |
+| DELT-02 | Phase 3 | Complete |
 | DELT-03 | Phase 3 | Pending |
-| DELT-04 | Phase 3 | Pending |
-| DELT-05 | Phase 3 | Pending |
+| DELT-04 | Phase 3 | Complete |
+| DELT-05 | Phase 3 | Complete |
 | SAFE-01 | Phase 1 | Complete |
 | SAFE-02 | Phase 1 | Complete |
 

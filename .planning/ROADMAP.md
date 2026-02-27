@@ -79,4 +79,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-02-25 |
 | 2. Browse & Scan | 3/4 | In progress | - |
-| 3. Select & Delete | 1/4 | In Progress|  |
+| 3. Select & Delete | 2/4 | In Progress|  |

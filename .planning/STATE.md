@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-27T14:21:35.374Z"
+last_updated: "2026-02-27T14:26:00Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 11
-  completed_plans: 8
+  completed_plans: 9
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 3 of 3 (Select & Delete)
-Plan: 1 of 4 in current phase
-Status: Phase 3 in progress — Plan 01 complete (FolderNode tri-state selection + deletion DTOs)
-Last activity: 2026-02-27 — Phase 3 Plan 01 complete. FolderNode.IsChecked tri-state with propagation, DeleteResult and DeleteProgressReport records created.
+Plan: 2 of 4 in current phase
+Status: Phase 3 in progress — Plan 02 complete (DeleteService batch deletion engine)
+Last activity: 2026-02-27 — Phase 3 Plan 02 complete. DeleteService with DeleteBatch, TryDeleteWithRetry, and DeduplicatePaths created.
 
-Progress: [██████████░░░░] 70%
+Progress: [███████████░░░] 75%
 
 ## Performance Metrics
 
@@ -49,6 +49,7 @@ Progress: [██████████░░░░] 70%
 
 *Updated after each plan completion*
 | Phase 03-select-and-delete P01 | 2 | 2 tasks | 3 files |
+| Phase 03-select-and-delete P02 | 3 | 1 task | 1 file |
 
 ## Accumulated Context
 
@@ -95,6 +96,10 @@ Recent decisions affecting current work:
 - [Phase 03-01]: null (indeterminate) is NEVER propagated downward in IsChecked — only true/false push to children; null is computed upward via UpdateCheckStateFromChildren from mixed children states
 - [Phase 03-01]: FolderNode.Parent is internal set — only ViewModel assigns it when adding nodes to tree; null for root nodes; enables bubble-up propagation without global tree reference
 - [Phase 03-01]: Reentrancy guard _isUpdating is per-node (not global) — each FolderNode guards its own setter independently; correct for depth-first tree propagation
+- [Phase 03-02]: UIOption.OnlyErrorDialogs used exclusively — AllDialogs shows the Shell's own progress dialog and conflicts with the custom WPF progress bar
+- [Phase 03-02]: FileSystem.DeleteDirectory is primary for both recycle and permanent modes; Directory.Delete is only PathTooLongException fallback for permanent mode
+- [Phase 03-02]: PathTooLongException on recycle mode reported as error with no fallback — silently deleting permanently would violate user intent
+- [Phase 03-02]: DeduplicatePaths marked internal (not private) to allow direct unit testing within the assembly
 
 ### Pending Todos
 
@@ -107,5 +112,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 03-01-PLAN.md — FolderNode tri-state IsChecked, DeleteResult, DeleteProgressReport
+Stopped at: Completed 03-02-PLAN.md — DeleteService batch deletion engine
 Resume file: none
