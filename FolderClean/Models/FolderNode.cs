@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using FolderClean.Services;
 
@@ -99,6 +100,93 @@ public partial class FolderNode : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsSelectable))]
     [NotifyPropertyChangedFor(nameof(ProtectionTooltip))]
     private bool _isAccessDenied;
+
+    // ── Selection state (Phase 3) ─────────────────────────────────────────────
+
+    private bool _isUpdating;
+    private FolderNode? _parent;
+    private bool? _isChecked = false;
+
+    /// <summary>
+    /// Parent reference for bubble-up tri-state propagation.
+    /// Set by MainViewModel when a node is added to the tree.
+    /// Null for root-level nodes.
+    /// </summary>
+    public FolderNode? Parent
+    {
+        get => _parent;
+        internal set => _parent = value;
+    }
+
+    /// <summary>
+    /// Tri-state selection: true=checked, false=unchecked, null=indeterminate.
+    /// Bound to CheckBox.IsChecked with IsThreeState="True" in MainWindow.xaml.
+    /// Setter: propagates down to selectable children and bubbles up to parent.
+    /// Protected/access-denied nodes: setter is a no-op (IsSelectable is false).
+    /// NOTE: null (indeterminate) is NEVER propagated downward — only true/false push down.
+    /// null is a computed state that only propagates upward via UpdateCheckStateFromChildren.
+    /// </summary>
+    public bool? IsChecked
+    {
+        get => _isChecked;
+        set
+        {
+            if (!IsSelectable) return;   // protected/denied nodes cannot be selected
+            if (_isUpdating) return;     // reentrancy guard: prevents infinite loop
+            _isUpdating = true;
+
+            try
+            {
+                _isChecked = value;
+                OnPropertyChanged(nameof(IsChecked));
+
+                // Push true/false downward to selectable children.
+                // Never propagate null downward — null is a computed parent state only.
+                if (value is not null)
+                {
+                    foreach (var child in Children)
+                    {
+                        if (child.IsSelectable)
+                            child.IsChecked = value;
+                    }
+                }
+
+                // Bubble up — parent recomputes its own state from all children.
+                _parent?.UpdateCheckStateFromChildren();
+            }
+            finally
+            {
+                _isUpdating = false;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Called by a child node when its IsChecked changes.
+    /// Recomputes this node's IsChecked based on all selectable children's states.
+    /// If all selectable children are checked → true.
+    /// If none are checked → false.
+    /// If mixed → null (indeterminate).
+    /// If there are no selectable children → null (all protected).
+    /// Bubbles further up to this node's own parent.
+    /// </summary>
+    internal void UpdateCheckStateFromChildren()
+    {
+        if (_isUpdating) return;
+
+        var selectable = Children.Where(c => c.IsSelectable).ToList();
+
+        _isChecked = selectable.Count == 0
+            ? null                                           // all children protected
+            : selectable.All(c => c.IsChecked == true)
+                ? true
+                : selectable.All(c => c.IsChecked == false)
+                    ? (bool?)false
+                    : null;                                  // mixed
+
+        OnPropertyChanged(nameof(IsChecked));
+        _parent?.UpdateCheckStateFromChildren();             // bubble further up
+    }
 
     // ── Computed state ────────────────────────────────────────────────────────
 
