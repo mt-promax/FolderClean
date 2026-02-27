@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-27T14:26:00Z"
+last_updated: "2026-02-27T14:31:00Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 11
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 3 of 3 (Select & Delete)
-Plan: 2 of 4 in current phase
-Status: Phase 3 in progress — Plan 02 complete (DeleteService batch deletion engine)
-Last activity: 2026-02-27 — Phase 3 Plan 02 complete. DeleteService with DeleteBatch, TryDeleteWithRetry, and DeduplicatePaths created.
+Plan: 3 of 4 in current phase
+Status: Phase 3 in progress — Plan 03 complete (ViewModel delete workflow and dialog windows)
+Last activity: 2026-02-27 — Phase 3 Plan 03 complete. MainViewModel extended with delete orchestration; ConfirmDeleteDialog and ErrorDetailDialog created.
 
-Progress: [███████████░░░] 75%
+Progress: [████████████░░] 82%
 
 ## Performance Metrics
 
@@ -50,6 +50,7 @@ Progress: [███████████░░░] 75%
 *Updated after each plan completion*
 | Phase 03-select-and-delete P01 | 2 | 2 tasks | 3 files |
 | Phase 03-select-and-delete P02 | 3 | 1 task | 1 file |
+| Phase 03-select-and-delete P03 | 4 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -100,6 +101,8 @@ Recent decisions affecting current work:
 - [Phase 03-02]: FileSystem.DeleteDirectory is primary for both recycle and permanent modes; Directory.Delete is only PathTooLongException fallback for permanent mode
 - [Phase 03-02]: PathTooLongException on recycle mode reported as error with no fallback — silently deleting permanently would violate user intent
 - [Phase 03-02]: DeduplicatePaths marked internal (not private) to allow direct unit testing within the assembly
+- [Phase 03-03]: MVVMTK0015 self-reference: [NotifyPropertyChangedFor(nameof(IsRescanPromptVisible))] on _isRescanPromptVisible is invalid — the toolkit generates IsRescanPromptVisible from that field, making it a self-reference; removed the attribute
+- [Phase 03-03]: Delete commands gate on !IsScanning && !IsDeleting && HasSelection — both scan and delete states block toolbar buttons via [NotifyCanExecuteChangedFor]
 
 ### Pending Todos
 
@@ -112,5 +115,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 03-02-PLAN.md — DeleteService batch deletion engine
+Stopped at: Completed 03-03-PLAN.md — ViewModel delete workflow and dialog windows
 Resume file: none

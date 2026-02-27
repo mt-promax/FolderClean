@@ -28,13 +28,13 @@
 
 - [x] **SELC-01**: User can select multiple folders via checkboxes in the tree view
 - [x] **SELC-02**: Checking a parent folder checks all its children; unchecking a child marks the parent as indeterminate (tri-state)
-- [ ] **SELC-03**: A summary bar shows total selected folder count and combined size to be freed
+- [x] **SELC-03**: A summary bar shows total selected folder count and combined size to be freed
 
 ### Deletion
 
 - [x] **DELT-01**: User can send selected folders to the Recycle Bin
 - [x] **DELT-02**: User can permanently delete selected folders
-- [ ] **DELT-03**: Before permanent delete, a confirmation dialog lists all selected folders with sizes and requires explicit approval
+- [x] **DELT-03**: Before permanent delete, a confirmation dialog lists all selected folders with sizes and requires explicit approval
 - [x] **DELT-04**: Progress indicator is shown per folder during deletion
 - [x] **DELT-05**: Deletion errors (permission denied, locked files) never pause or abort the process — all errors are collected silently and presented in a results summary only after all deletions complete
 
@@ -86,10 +86,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SORT-03 | Phase 2 | Complete (02-03) |
 | SELC-01 | Phase 3 | Complete |
 | SELC-02 | Phase 3 | Complete |
-| SELC-03 | Phase 3 | Pending |
+| SELC-03 | Phase 3 | Complete |
 | DELT-01 | Phase 3 | Complete |
 | DELT-02 | Phase 3 | Complete |
-| DELT-03 | Phase 3 | Pending |
+| DELT-03 | Phase 3 | Complete |
 | DELT-04 | Phase 3 | Complete |
 | DELT-05 | Phase 3 | Complete |
 | SAFE-01 | Phase 1 | Complete |
