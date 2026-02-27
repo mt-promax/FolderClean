@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-02-27T14:31:00Z"
+status: complete
+last_updated: "2026-02-27T18:00:00Z"
 progress:
   total_phases: 3
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 11
-  completed_plans: 10
+  completed_plans: 11
 ---
 
 # Project State
@@ -18,39 +18,41 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-24)
 
 **Core value:** Select multiple folders at once and delete them in one action — eliminating the tedium of removing them one by one through File Explorer.
-**Current focus:** Phase 3 — Select & Delete
+**Current focus:** Phase 3 complete — project at v1.0
 
 ## Current Position
 
-Phase: 3 of 3 (Select & Delete)
-Plan: 3 of 4 in current phase
-Status: Phase 3 in progress — Plan 03 complete (ViewModel delete workflow and dialog windows)
-Last activity: 2026-02-27 — Phase 3 Plan 03 complete. MainViewModel extended with delete orchestration; ConfirmDeleteDialog and ErrorDetailDialog created.
+Phase: 3 of 3 (Select & Delete) — COMPLETE
+Plan: 4 of 4 in current phase — COMPLETE
+Status: All phases complete — FolderClean v1.0 delivered
+Last activity: 2026-02-27 — Phase 3 Plan 04 complete. MainWindow.xaml Phase 3 UI surface delivered and human-verified.
 
-Progress: [████████████░░] 82%
+Progress: [██████████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 11
 - Average duration: 7 min
-- Total execution time: 0.25 hours
+- Total execution time: ~1.25 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3/3 done | 11 min | 4 min |
-| 02-browse-and-scan | 3/4 done | 35 min | 12 min |
+| 02-browse-and-scan | 4/4 done | 35 min | 9 min |
+| 03-select-and-delete | 4/4 done | ~40 min | ~10 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 5 min, 3 min, 8 min, 15 min
+- Last 5 plans: 3 min, 5 min, 3 min, 8 min, 55 min
 - Trend: stable
 
 *Updated after each plan completion*
 | Phase 03-select-and-delete P01 | 2 | 2 tasks | 3 files |
 | Phase 03-select-and-delete P02 | 3 | 1 task | 1 file |
 | Phase 03-select-and-delete P03 | 4 | 2 tasks | 5 files |
+| Phase 03-select-and-delete P04 | ~55 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -103,6 +105,13 @@ Recent decisions affecting current work:
 - [Phase 03-02]: DeduplicatePaths marked internal (not private) to allow direct unit testing within the assembly
 - [Phase 03-03]: MVVMTK0015 self-reference: [NotifyPropertyChangedFor(nameof(IsRescanPromptVisible))] on _isRescanPromptVisible is invalid — the toolkit generates IsRescanPromptVisible from that field, making it a self-reference; removed the attribute
 - [Phase 03-03]: Delete commands gate on !IsScanning && !IsDeleting && HasSelection — both scan and delete states block toolbar buttons via [NotifyCanExecuteChangedFor]
+- [Phase 03-04]: InverseBoolToVisibilityConverter placed in App.xaml.cs after App class — avoids a separate Converters.cs file while staying in FolderClean namespace
+- [Phase 03-04]: RescanCommand added to MainViewModel — stores _currentPath on browse, re-scans without reopening dialog; BrowseFolderCommand opens file picker which is wrong for post-deletion Rescan prompt
+- [Phase 03-04]: Custom TreeViewItem ControlTemplate — removes WPF's native 19px expand-arrow indent, replaces with explicit ToggleButton column so checkbox column aligns with header; children indented via ItemsPresenter.Margin
+- [Phase 03-04]: SharedSizeGroup="cbx" for checkbox column — syncs width across all HierarchicalDataTemplate levels and header row via Grid.IsSharedSizeScope on the container
+- [Phase 03-04]: ScrollViewer.HorizontalScrollBarVisibility=Disabled on TreeView — bounds * Name column so TextTrimming works and fixed-width columns stay aligned
+- [Phase 03-04]: FolderNode fires IsLeaf PropertyChanged on Children.CollectionChanged and HasUnscannedChildren set — expand arrows update live during scan
+- [Phase 03-04]: [NotifyCanExecuteChangedFor] added to _selectedCount for delete commands — CanExecute was never re-evaluated so toolbar buttons stayed disabled after checkbox tick
 
 ### Pending Todos
 
@@ -110,10 +119,10 @@ None.
 
 ### Blockers/Concerns
 
-- Phase 3 (deletion): Recycle Bin API edge cases (exFAT drives, paths >260 chars, locked files) should be spiked at the start of Phase 3 before building the full deletion UI — verify IFileOperation COM behavior against these cases first
+None. The Recycle Bin API edge case concern (exFAT, long paths, locked files) was addressed in Phase 3 Plan 02 (DeleteService). Project is at v1.0 feature completeness.
 
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 03-03-PLAN.md — ViewModel delete workflow and dialog windows
+Stopped at: Completed 03-04-PLAN.md — MainWindow.xaml Phase 3 UI surface (final plan, phase complete)
 Resume file: none

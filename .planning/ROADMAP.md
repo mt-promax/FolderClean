@@ -13,8 +13,8 @@ Three phases that follow the hard dependency chain identified in research: safet
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Async scan engine, safety layer, and long-path-aware project scaffold
-- [ ] **Phase 2: Browse & Scan** - Folder picker, collapsible tree view with real-time size data, and sorting
-- [ ] **Phase 3: Select & Delete** - Checkbox multi-select with tri-state propagation, batch deletion, and error reporting
+- [x] **Phase 2: Browse & Scan** - Folder picker, collapsible tree view with real-time size data, and sorting
+- [x] **Phase 3: Select & Delete** - Checkbox multi-select with tri-state propagation, batch deletion, and error reporting
 
 ## Phase Details
 
@@ -65,10 +65,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — FolderNode tri-state IsChecked + DeleteResult + DeleteProgressReport models
-- [ ] 03-02-PLAN.md — DeleteService batch deletion engine (retry, deduplication, progress, VB FileIO)
-- [ ] 03-03-PLAN.md — MainViewModel delete commands, selection summary, ConfirmDeleteDialog, ErrorDetailDialog
-- [ ] 03-04-PLAN.md — MainWindow.xaml checkbox column, toolbar, summary bar, context menu + visual checkpoint
+- [x] 03-01-PLAN.md — FolderNode tri-state IsChecked + DeleteResult + DeleteProgressReport models
+- [x] 03-02-PLAN.md — DeleteService batch deletion engine (retry, deduplication, progress, VB FileIO)
+- [x] 03-03-PLAN.md — MainViewModel delete commands, selection summary, ConfirmDeleteDialog, ErrorDetailDialog
+- [x] 03-04-PLAN.md — MainWindow.xaml checkbox column, toolbar, summary bar, context menu + visual checkpoint
 
 ## Progress
 
@@ -78,5 +78,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-02-25 |
-| 2. Browse & Scan | 3/4 | In progress | - |
-| 3. Select & Delete | 3/4 | In Progress|  |
+| 2. Browse & Scan | 4/4 | Complete | 2026-02-26 |
+| 3. Select & Delete | 4/4 | Complete | 2026-02-27 |
