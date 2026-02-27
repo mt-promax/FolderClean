@@ -1,0 +1,34 @@
+<Window x:Class="FolderClean.Views.ErrorDetailDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Deletion Errors"
+        Width="560" Height="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        ShowInTaskbar="False">
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top"
+                   Text="The following folders could not be deleted:"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,8"/>
+        <Button DockPanel.Dock="Bottom"
+                Content="Close"
+                Width="80" Padding="0,6"
+                HorizontalAlignment="Right"
+                Margin="0,8,0,0"
+                IsCancel="True"
+                Click="Close_Click"/>
+        <ListView x:Name="ErrorList"
+                  BorderThickness="1"
+                  BorderBrush="#CCCCCC">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Path" Width="360"
+                                    DisplayMemberBinding="{Binding Path}"/>
+                    <GridViewColumn Header="Reason" Width="160"
+                                    DisplayMemberBinding="{Binding ErrorMessage}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</Window>
