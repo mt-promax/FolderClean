@@ -236,10 +236,24 @@ public partial class FolderNode : ObservableObject
     /// in the initial shallow pass (depth limit reached). Used to correctly compute
     /// IsLeaf — a node is not a leaf if it has unscanned children even if Children is empty.
     /// </summary>
+    /// <summary>
+    /// Parameterless constructor: subscribes to Children.CollectionChanged so that
+    /// IsLeaf fires PropertyChanged when the scan engine adds child nodes.
+    /// Required because IsLeaf = Children.Count == 0, which changes dynamically.
+    /// </summary>
+    public FolderNode()
+    {
+        _children.CollectionChanged += (_, _) => OnPropertyChanged(nameof(IsLeaf));
+    }
+
     internal bool HasUnscannedChildren
     {
         get => _hasUnscannedChildren;
-        set => _hasUnscannedChildren = value;
+        set
+        {
+            _hasUnscannedChildren = value;
+            OnPropertyChanged(nameof(IsLeaf));
+        }
     }
 
     // ── Factory methods ───────────────────────────────────────────────────────

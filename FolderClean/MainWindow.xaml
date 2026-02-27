@@ -34,11 +34,7 @@
             <!-- Composite status area: plain text + clickable "X failed" + Rescan/Skip buttons -->
             <StatusBarItem>
                 <WrapPanel VerticalAlignment="Center">
-                    <!-- Plain status text (scan progress, delete progress, completion summary) -->
                     <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center"/>
-                    <!-- "X failed" Hyperlink: visible only when IsFailedCountVisible=true.
-                         Clicking opens ErrorDetailDialog. Locked decision: clicking "X failed"
-                         text opens the error detail modal. -->
                     <TextBlock VerticalAlignment="Center" Margin="4,0,0,0"
                                Visibility="{Binding IsFailedCountVisible,
                                    Converter={StaticResource BoolToVisibility}}">
@@ -46,15 +42,12 @@
                             <Run Text="{Binding FailedCount, StringFormat='{}{0} failed'}"/>
                         </Hyperlink>
                     </TextBlock>
-                    <!-- Rescan button: visible after deletion (IsRescanPromptVisible=true).
-                         Locked decision: post-deletion prompt with Rescan or Skip choice. -->
                     <Button Content="Rescan"
                             Command="{Binding RescanCommand}"
                             Margin="8,0,4,0" Padding="8,1"
                             FontSize="11"
                             Visibility="{Binding IsRescanPromptVisible,
                                 Converter={StaticResource BoolToVisibility}}"/>
-                    <!-- Skip button: dismisses the prompt without rescanning -->
                     <Button Content="Skip"
                             Command="{Binding SkipRescanCommand}"
                             Margin="0,0,0,0" Padding="8,1"
@@ -63,7 +56,6 @@
                                 Converter={StaticResource BoolToVisibility}}"/>
                 </WrapPanel>
             </StatusBarItem>
-            <!-- Scan: Pause button -->
             <StatusBarItem HorizontalAlignment="Right">
                 <Button Content="Pause"
                         Command="{Binding PauseScanCommand}"
@@ -71,7 +63,6 @@
                         Visibility="{Binding IsPauseVisible,
                             Converter={StaticResource BoolToVisibility}}"/>
             </StatusBarItem>
-            <!-- Scan: Resume button -->
             <StatusBarItem HorizontalAlignment="Right">
                 <Button Content="Resume"
                         Command="{Binding ResumeScanCommand}"
@@ -79,7 +70,6 @@
                         Visibility="{Binding IsResumeVisible,
                             Converter={StaticResource BoolToVisibility}}"/>
             </StatusBarItem>
-            <!-- Scan: Cancel scan button -->
             <StatusBarItem HorizontalAlignment="Right">
                 <Button Content="Cancel scan"
                         Command="{Binding CancelScanCommand}"
@@ -109,8 +99,11 @@
                         HorizontalAlignment="Center"/>
             </StackPanel>
 
-            <!-- Tree view area -->
-            <Grid Visibility="{Binding IsTreeVisible, Converter={StaticResource BoolToVisibility}}">
+            <!-- Tree view area.
+                 Grid.IsSharedSizeScope="True" so the CheckBox column in item rows
+                 auto-syncs its width with the CheckBox spacer column in the header. -->
+            <Grid Visibility="{Binding IsTreeVisible, Converter={StaticResource BoolToVisibility}}"
+                  Grid.IsSharedSizeScope="True">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>   <!-- browse + delete toolbar -->
                     <RowDefinition Height="Auto"/>   <!-- selection summary bar -->
@@ -118,24 +111,17 @@
                     <RowDefinition Height="*"/>      <!-- tree -->
                 </Grid.RowDefinitions>
 
-                <!-- Row 0: Browse + Delete toolbar.
-                     Locked decision: "once deletion starts, a Cancel button replaces the delete buttons."
-                     Implementation: Send to Recycle Bin and Delete Permanently collapse when IsDeleting=true
-                     (InverseBoolToVisibility converter). Cancel delete button appears in their place
-                     when IsDeleting=true (BoolToVisibility converter). -->
+                <!-- Row 0: Browse + Delete toolbar -->
                 <Border Grid.Row="0" Background="#F5F5F5"
                         BorderBrush="#DDDDDD" BorderThickness="0,0,0,1">
                     <DockPanel>
-                        <!-- Browse button always visible -->
                         <Button DockPanel.Dock="Left"
                                 Content="Browse folder..."
                                 Command="{Binding BrowseFolderCommand}"
                                 Margin="6,3" Padding="10,3"/>
-                        <!-- Separator -->
                         <Separator DockPanel.Dock="Left"
                                    Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"
                                    Margin="4,2"/>
-                        <!-- Delete buttons: collapse when deletion is running (replaced by Cancel below) -->
                         <Button DockPanel.Dock="Left"
                                 Content="Send to Recycle Bin"
                                 Command="{Binding SendToRecycleBinCommand}"
@@ -150,8 +136,6 @@
                                 Margin="0,3,4,3" Padding="10,3"
                                 Visibility="{Binding IsDeleting,
                                     Converter={StaticResource InverseBoolToVisibility}}"/>
-                        <!-- Cancel delete button: appears in toolbar when deletion is running,
-                             visually replacing the delete buttons above -->
                         <Button DockPanel.Dock="Left"
                                 Content="Cancel delete"
                                 Command="{Binding CancelDeleteCommand}"
@@ -161,7 +145,7 @@
                     </DockPanel>
                 </Border>
 
-                <!-- Row 1: Selection summary bar — only visible when something is selected -->
+                <!-- Row 1: Selection summary bar -->
                 <Border Grid.Row="1"
                         Background="#EBF3FF"
                         BorderBrush="#C8D8F0"
@@ -174,39 +158,45 @@
                                Foreground="#1A5BB5"/>
                 </Border>
 
-                <!-- Row 2: Column headers -->
+                <!-- Row 2: Column headers.
+                     Column layout must exactly mirror the item template grid:
+                       Col 0: 19px  — expand toggle spacer
+                       Col 1: Auto SharedSizeGroup="cbx"  — checkbox spacer (syncs with CheckBox in items)
+                       Col 2: Name *
+                       Col 3-6: fixed widths matching item columns -->
                 <Grid Grid.Row="2" Background="#F0F0F0">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="26"/>   <!-- checkbox column spacer -->
+                        <ColumnDefinition Width="19"/>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="cbx"/>
                         <ColumnDefinition MinWidth="{StaticResource ColNameMinWidth}" Width="*"/>
                         <ColumnDefinition Width="110"/>
                         <ColumnDefinition Width="80"/>
                         <ColumnDefinition Width="160"/>
                         <ColumnDefinition Width="80"/>
                     </Grid.ColumnDefinitions>
-                    <!-- Checkbox spacer — no button, just alignment -->
-                    <Border Grid.Column="0" BorderBrush="#DDDDDD" BorderThickness="0,0,1,1"/>
-                    <Button Grid.Column="1" Content="Name"
+                    <Border Grid.Column="0" BorderBrush="#DDDDDD" BorderThickness="0,0,0,1"/>
+                    <Border Grid.Column="1" BorderBrush="#DDDDDD" BorderThickness="0,0,1,1"/>
+                    <Button Grid.Column="2" Content="Name"
                             Command="{Binding SortCommand}" CommandParameter="DisplayName"
                             HorizontalContentAlignment="Left" Padding="6,4"
                             Background="Transparent" BorderThickness="0,0,1,1"
                             FontWeight="SemiBold"/>
-                    <Button Grid.Column="2" Content="Size"
+                    <Button Grid.Column="3" Content="Size"
                             Command="{Binding SortCommand}" CommandParameter="RecursiveSizeBytes"
                             HorizontalContentAlignment="Right" Padding="6,4"
                             Background="Transparent" BorderThickness="0,0,1,1"
                             FontWeight="SemiBold"/>
-                    <Button Grid.Column="3" Content="Files"
+                    <Button Grid.Column="4" Content="Files"
                             Command="{Binding SortCommand}" CommandParameter="RecursiveFileCount"
                             HorizontalContentAlignment="Right" Padding="6,4"
                             Background="Transparent" BorderThickness="0,0,1,1"
                             FontWeight="SemiBold"/>
-                    <Button Grid.Column="4" Content="Last Modified"
+                    <Button Grid.Column="5" Content="Last Modified"
                             Command="{Binding SortCommand}" CommandParameter="LastModified"
                             HorizontalContentAlignment="Left" Padding="6,4"
                             Background="Transparent" BorderThickness="0,0,1,1"
                             FontWeight="SemiBold"/>
-                    <Button Grid.Column="5" Content="Type"
+                    <Button Grid.Column="6" Content="Type"
                             Command="{Binding SortCommand}" CommandParameter="TypeDisplay"
                             HorizontalContentAlignment="Left" Padding="6,4"
                             Background="Transparent" BorderThickness="0,0,0,1"
@@ -223,10 +213,55 @@
                           ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                           BorderThickness="0">
 
+                    <!-- Custom TreeViewItem template.
+                         Removes the native expand toggle (which shifts content ~19px right,
+                         breaking column alignment with the header). Content now starts at x=0.
+                         Children are indented 19px via ItemsPresenter.Margin, matching the
+                         19px expand toggle column in the item template. -->
                     <TreeView.ItemContainerStyle>
                         <Style TargetType="TreeViewItem">
                             <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
                             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="TreeViewItem">
+                                        <StackPanel>
+                                            <Border x:Name="Bd"
+                                                    Background="{TemplateBinding Background}"
+                                                    SnapsToDevicePixels="True">
+                                                <ContentPresenter x:Name="PART_Header"
+                                                                  ContentSource="Header"
+                                                                  HorizontalAlignment="Stretch"
+                                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                                            </Border>
+                                            <!-- 19px matches the expand toggle column width in item template -->
+                                            <ItemsPresenter x:Name="ItemsHost" Margin="19,0,0,0"/>
+                                        </StackPanel>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsExpanded" Value="False">
+                                                <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#E8F0FE"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd" Property="Background"
+                                                        Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                                            </Trigger>
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions>
+                                                    <Condition Property="IsSelected" Value="True"/>
+                                                    <Condition Property="IsSelectionActive" Value="False"/>
+                                                </MultiTrigger.Conditions>
+                                                <Setter TargetName="Bd" Property="Background"
+                                                        Value="{DynamicResource {x:Static SystemColors.InactiveSelectionHighlightBrushKey}}"/>
+                                            </MultiTrigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
                         </Style>
                     </TreeView.ItemContainerStyle>
 
@@ -235,18 +270,20 @@
                             DataType="{x:Type models:FolderNode}"
                             ItemsSource="{Binding Children}">
 
-                            <!-- Root Grid: Tag routes ViewModel to ContextMenu via PlacementTarget trick.
+                            <!-- Tag routes ViewModel to ContextMenu via PlacementTarget trick.
                                  ContextMenu is a popup not in the visual tree — it cannot use
                                  RelativeSource AncestorType=Window. Setting Tag to the Window's
                                  DataContext and binding inside ContextMenu via PlacementTarget.Tag
                                  resolves commands to MainViewModel correctly. -->
                             <Grid Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition MinWidth="{StaticResource ColNameMinWidth}" Width="*"/>
-                                    <ColumnDefinition Width="110"/>
-                                    <ColumnDefinition Width="80"/>
-                                    <ColumnDefinition Width="160"/>
-                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="19"/>                          <!-- expand toggle -->
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="cbx"/> <!-- checkbox — syncs with header -->
+                                    <ColumnDefinition MinWidth="{StaticResource ColNameMinWidth}" Width="*"/> <!-- name -->
+                                    <ColumnDefinition Width="110"/>                         <!-- size -->
+                                    <ColumnDefinition Width="80"/>                          <!-- files -->
+                                    <ColumnDefinition Width="160"/>                         <!-- last modified -->
+                                    <ColumnDefinition Width="80"/>                          <!-- type -->
                                 </Grid.ColumnDefinitions>
 
                                 <Grid.ContextMenu>
@@ -259,62 +296,81 @@
                                     </ContextMenu>
                                 </Grid.ContextMenu>
 
-                                <!-- Name column: CheckBox + folder name + lock icon -->
-                                <Grid Grid.Column="0">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>  <!-- checkbox -->
-                                        <ColumnDefinition Width="*"/>     <!-- name + lock -->
-                                    </Grid.ColumnDefinitions>
+                                <!-- Col 0: Expand toggle.
+                                     Visibility="Hidden" (not Collapsed) for leaf nodes keeps
+                                     the 19px column space so checkbox stays aligned. -->
+                                <ToggleButton Grid.Column="0"
+                                              IsChecked="{Binding IsExpanded, Mode=TwoWay}"
+                                              Focusable="False">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border Background="Transparent">
+                                                <TextBlock x:Name="Ar"
+                                                           Text="&#x25B6;"
+                                                           FontSize="7"
+                                                           Foreground="#666666"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsChecked" Value="True">
+                                                    <Setter TargetName="Ar" Property="Text" Value="&#x25BC;"/>
+                                                </Trigger>
+                                                <!-- Hidden (not Collapsed) preserves the 19px column width -->
+                                                <DataTrigger Binding="{Binding IsLeaf}" Value="True">
+                                                    <Setter Property="Visibility" Value="Hidden"/>
+                                                </DataTrigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
 
-                                    <!-- Checkbox: IsThreeState="True" binds to bool? IsChecked.
-                                         IsEnabled bound to IsSelectable — protected nodes stay greyed.
-                                         Mode=TwoWay so user clicks update the model. -->
-                                    <CheckBox Grid.Column="0"
-                                              IsChecked="{Binding IsChecked, Mode=TwoWay}"
-                                              IsThreeState="True"
-                                              IsEnabled="{Binding IsSelectable}"
-                                              VerticalAlignment="Center"
-                                              Margin="2,0,4,0"/>
+                                <!-- Col 1: Checkbox. Width=Auto SharedSizeGroup syncs with header spacer. -->
+                                <CheckBox Grid.Column="1"
+                                          IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                          IsThreeState="True"
+                                          IsEnabled="{Binding IsSelectable}"
+                                          VerticalAlignment="Center"
+                                          Margin="2,0,4,0"/>
 
-                                    <!-- Name + lock overlay -->
-                                    <Grid Grid.Column="1">
-                                        <TextBlock Text="{Binding DisplayName}"
-                                                   TextTrimming="CharacterEllipsis"
-                                                   Margin="2,0,0,0">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsSelectable}" Value="False">
-                                                            <Setter Property="Foreground" Value="#AAAAAA"/>
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                        <TextBlock Text="&#xE72E;"
-                                                   FontFamily="Segoe MDL2 Assets"
-                                                   FontSize="10"
-                                                   Foreground="#AAAAAA"
-                                                   VerticalAlignment="Center"
-                                                   HorizontalAlignment="Right"
-                                                   Margin="0,0,4,0"
-                                                   ToolTip="{Binding ProtectionTooltip}">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsSelectable}" Value="False">
-                                                            <Setter Property="Visibility" Value="Visible"/>
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                    </Grid>
+                                <!-- Col 2: Name + lock overlay -->
+                                <Grid Grid.Column="2">
+                                    <TextBlock Text="{Binding DisplayName}"
+                                               TextTrimming="CharacterEllipsis"
+                                               Margin="2,0,0,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSelectable}" Value="False">
+                                                        <Setter Property="Foreground" Value="#AAAAAA"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Text="&#xE72E;"
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="10"
+                                               Foreground="#AAAAAA"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right"
+                                               Margin="0,0,4,0"
+                                               ToolTip="{Binding ProtectionTooltip}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSelectable}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </Grid>
 
-                                <!-- Size column -->
-                                <TextBlock Grid.Column="1"
+                                <!-- Col 3: Size -->
+                                <TextBlock Grid.Column="3"
                                            Text="{Binding SizeDisplay}"
                                            HorizontalAlignment="Right"
                                            Margin="0,0,8,0"
@@ -330,8 +386,8 @@
                                     </TextBlock.Style>
                                 </TextBlock>
 
-                                <!-- Files column -->
-                                <TextBlock Grid.Column="2"
+                                <!-- Col 4: Files -->
+                                <TextBlock Grid.Column="4"
                                            Text="{Binding FileCountDisplay}"
                                            HorizontalAlignment="Right"
                                            Margin="0,0,8,0"
@@ -347,8 +403,8 @@
                                     </TextBlock.Style>
                                 </TextBlock>
 
-                                <!-- Last Modified column -->
-                                <TextBlock Grid.Column="3"
+                                <!-- Col 5: Last Modified -->
+                                <TextBlock Grid.Column="5"
                                            Text="{Binding LastModifiedDisplay}"
                                            Margin="4,0,0,0"
                                            TextTrimming="CharacterEllipsis">
@@ -363,8 +419,8 @@
                                     </TextBlock.Style>
                                 </TextBlock>
 
-                                <!-- Type column -->
-                                <TextBlock Grid.Column="4"
+                                <!-- Col 6: Type -->
+                                <TextBlock Grid.Column="6"
                                            Text="{Binding TypeDisplay}"
                                            Margin="4,0,0,0"
                                            TextTrimming="CharacterEllipsis">
@@ -378,6 +434,7 @@
                                         </Style>
                                     </TextBlock.Style>
                                 </TextBlock>
+
                             </Grid>
 
                         </HierarchicalDataTemplate>
