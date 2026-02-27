@@ -1,3 +1,16 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: unknown
+last_updated: "2026-02-27T14:21:35.374Z"
+progress:
+  total_phases: 3
+  completed_phases: 2
+  total_plans: 11
+  completed_plans: 8
+---
+
 # Project State
 
 ## Project Reference
@@ -10,9 +23,9 @@ See: .planning/PROJECT.md (updated 2026-02-24)
 ## Current Position
 
 Phase: 3 of 3 (Select & Delete)
-Plan: 0 of ? in current phase
-Status: Phase 2 complete — ready to plan Phase 3
-Last activity: 2026-02-26 — Phase 2 verified and committed. UAT fixes applied: column alignment (HorizontalContentAlignment=Stretch), cancel button (manual CTS), size display (0 B), Type column, Browse toolbar button. Resizable columns deferred to Phase 3.
+Plan: 1 of 4 in current phase
+Status: Phase 3 in progress — Plan 01 complete (FolderNode tri-state selection + deletion DTOs)
+Last activity: 2026-02-27 — Phase 3 Plan 01 complete. FolderNode.IsChecked tri-state with propagation, DeleteResult and DeleteProgressReport records created.
 
 Progress: [██████████░░░░] 70%
 
@@ -35,6 +48,7 @@ Progress: [██████████░░░░] 70%
 - Trend: stable
 
 *Updated after each plan completion*
+| Phase 03-select-and-delete P01 | 2 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -78,6 +92,9 @@ Recent decisions affecting current work:
 - [02-04]: Segoe MDL2 Assets &#xE72E; lock glyph — Win10/11 system font, zero external dependencies, 10pt right-aligned overlay
 - [02-04]: ScrollViewer.CanContentScroll=True on TreeView — required workaround for WPF virtualization issue (dotnet/wpf#1962)
 - [02-04]: DataTrigger on IsSelectable (not IsProtected/IsAccessDenied separately) — one trigger covers both protection states
+- [Phase 03-01]: null (indeterminate) is NEVER propagated downward in IsChecked — only true/false push to children; null is computed upward via UpdateCheckStateFromChildren from mixed children states
+- [Phase 03-01]: FolderNode.Parent is internal set — only ViewModel assigns it when adding nodes to tree; null for root nodes; enables bubble-up propagation without global tree reference
+- [Phase 03-01]: Reentrancy guard _isUpdating is per-node (not global) — each FolderNode guards its own setter independently; correct for depth-first tree propagation
 
 ### Pending Todos
 
@@ -86,10 +103,9 @@ None.
 ### Blockers/Concerns
 
 - Phase 3 (deletion): Recycle Bin API edge cases (exFAT drives, paths >260 chars, locked files) should be spiked at the start of Phase 3 before building the full deletion UI — verify IFileOperation COM behavior against these cases first
-- Build verification pending (Bash tool EINVAL in current environment) — all code changes written to disk and verified structurally via Grep
 
 ## Session Continuity
 
-Last session: 2026-02-26
-Stopped at: Phase 2 complete and committed. Ready to plan Phase 3 (Select & Delete).
+Last session: 2026-02-27
+Stopped at: Completed 03-01-PLAN.md — FolderNode tri-state IsChecked, DeleteResult, DeleteProgressReport
 Resume file: none

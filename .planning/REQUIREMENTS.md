@@ -26,8 +26,8 @@
 
 ### Selection
 
-- [ ] **SELC-01**: User can select multiple folders via checkboxes in the tree view
-- [ ] **SELC-02**: Checking a parent folder checks all its children; unchecking a child marks the parent as indeterminate (tri-state)
+- [x] **SELC-01**: User can select multiple folders via checkboxes in the tree view
+- [x] **SELC-02**: Checking a parent folder checks all its children; unchecking a child marks the parent as indeterminate (tri-state)
 - [ ] **SELC-03**: A summary bar shows total selected folder count and combined size to be freed
 
 ### Deletion
@@ -84,8 +84,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SORT-01 | Phase 2 | Complete (02-03) |
 | SORT-02 | Phase 2 | Complete (02-03) |
 | SORT-03 | Phase 2 | Complete (02-03) |
-| SELC-01 | Phase 3 | Pending |
-| SELC-02 | Phase 3 | Pending |
+| SELC-01 | Phase 3 | Complete |
+| SELC-02 | Phase 3 | Complete |
 | SELC-03 | Phase 3 | Pending |
 | DELT-01 | Phase 3 | Pending |
 | DELT-02 | Phase 3 | Pending |
