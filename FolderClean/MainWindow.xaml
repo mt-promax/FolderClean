@@ -327,11 +327,14 @@
                                     </ToggleButton.Template>
                                 </ToggleButton>
 
-                                <!-- Col 1: Checkbox. Width=Auto SharedSizeGroup syncs with header spacer. -->
+                                <!-- Col 1: Checkbox. Width=Auto SharedSizeGroup syncs with header spacer.
+                                     Focusable="False" prevents the first arrow key press from
+                                     moving focus into the CheckBox instead of the next TreeViewItem. -->
                                 <CheckBox Grid.Column="1"
                                           IsChecked="{Binding IsChecked, Mode=TwoWay}"
                                           IsThreeState="True"
                                           IsEnabled="{Binding IsSelectable}"
+                                          Focusable="False"
                                           VerticalAlignment="Center"
                                           Margin="2,0,4,0"/>
 

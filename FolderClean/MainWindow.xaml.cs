@@ -92,16 +92,39 @@ public partial class MainWindow : Window
         }
     }
 
-    // Gets the TreeViewItem container for a FolderNode at the correct tree level.
-    // Root-level nodes: use TreeView's own ItemContainerGenerator.
-    // Child nodes: find the parent container first, then use its ItemContainerGenerator.
-    // Returns null if the container is virtualized (not yet realized) — silently no-op.
+    // Gets the TreeViewItem container for a FolderNode at any nesting depth.
+    //
+    // Strategy: build the ancestor chain from root to the target's parent, then
+    // walk down one level at a time using each node's own ItemContainerGenerator.
+    // This handles arbitrary depth and avoids asking the root generator for items
+    // it does not own directly.
+    //
+    // Returns null if any container along the path is virtualized (not yet realized)
+    // — that is the expected silent no-op for scrolled-off items.
     private TreeViewItem? GetContainerForNode(FolderNode target, FolderNode? parent)
     {
-        if (parent is null)
-            return MyTreeView.ItemContainerGenerator.ContainerFromItem(target) as TreeViewItem;
+        // Build the ancestor path from the immediate parent up to the root.
+        // The list is ordered root-first so we can walk it top-down.
+        var ancestorPath = new List<FolderNode>();
+        var cursor = parent;
+        while (cursor is not null)
+        {
+            ancestorPath.Insert(0, cursor);
+            cursor = cursor.Parent;
+        }
 
-        var parentContainer = MyTreeView.ItemContainerGenerator.ContainerFromItem(parent) as TreeViewItem;
-        return parentContainer?.ItemContainerGenerator.ContainerFromItem(target) as TreeViewItem;
+        // Walk from the TreeView root downward, resolving each level's container.
+        ItemContainerGenerator generator = MyTreeView.ItemContainerGenerator;
+        TreeViewItem? currentContainer = null;
+
+        foreach (var ancestor in ancestorPath)
+        {
+            currentContainer = generator.ContainerFromItem(ancestor) as TreeViewItem;
+            if (currentContainer is null) return null; // virtualized — give up
+            generator = currentContainer.ItemContainerGenerator;
+        }
+
+        // Now generator belongs to the direct parent (or the TreeView itself for root nodes).
+        return generator.ContainerFromItem(target) as TreeViewItem;
     }
 }
