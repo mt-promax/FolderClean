@@ -239,7 +239,10 @@ public partial class MainViewModel : ObservableObject
         long totalBytes = GetSelectedSizeBytes();
 
         // ShowDialog MUST run on UI thread. This method is invoked from UI thread via RelayCommand.
-        var dialog = new ConfirmDeleteDialog(paths.Count, FormatSize(totalBytes));
+        var dialog = new ConfirmDeleteDialog(paths.Count, FormatSize(totalBytes))
+        {
+            Owner = System.Windows.Application.Current.MainWindow
+        };
         if (dialog.ShowDialog() != true) return;
 
         await ExecuteDeleteBatchAsync(paths, sendToRecycleBin: false, totalBytes);
@@ -295,7 +298,10 @@ public partial class MainViewModel : ObservableObject
         if (_lastDeleteResults is null) return;
         var failed = _lastDeleteResults.Where(r => !r.Success).ToList();
         if (failed.Count == 0) return;
-        var dialog = new ErrorDetailDialog(failed);
+        var dialog = new ErrorDetailDialog(failed)
+        {
+            Owner = System.Windows.Application.Current.MainWindow
+        };
         dialog.ShowDialog();
     }
 
@@ -319,11 +325,12 @@ public partial class MainViewModel : ObservableObject
         try
         {
             // Pass 1: shallow scan (depth 3) — populates the tree immediately
-            var (root, nodeIndex, _) = await Task.Run(
+            var (root, nodeIndex, deniedPaths) = await Task.Run(
                 () => ScanService.ScanTree(rootPath, _pauseGate, progress, token, maxDepth: 3),
                 token);
 
             _nodeIndex = nodeIndex;
+            AddDeniedNodesToTree(deniedPaths);
 
             if (root is not null)
             {
@@ -335,9 +342,10 @@ public partial class MainViewModel : ObservableObject
             if (!token.IsCancellationRequested && nodeIndex.Values.Any(n => n.HasUnscannedChildren))
             {
                 StatusText = "Scanning deeper levels...";
-                await Task.Run(
+                var (_, _, deepDenied) = await Task.Run(
                     () => ScanService.ScanDeep(nodeIndex, _pauseGate, progress, token),
                     token);
+                AddDeniedNodesToTree(deepDenied);
             }
         }
         catch (OperationCanceledException)
@@ -411,6 +419,33 @@ public partial class MainViewModel : ObservableObject
         else
         {
             StatusText = $"Scanned {report.FolderCount:N0} folders...";
+        }
+    }
+
+    /// <summary>
+    /// Adds access-denied FolderNodes to the tree after each scan pass.
+    /// Called on the UI thread immediately after awaiting Task.Run.
+    /// Looks up each denied path's parent in _nodeIndex; if found, adds the node
+    /// as a child (greyed out, lock icon) and wires PropertyChanged for selection tracking.
+    /// </summary>
+    private void AddDeniedNodesToTree(IReadOnlyList<string> deniedPaths)
+    {
+        if (_nodeIndex is null || deniedPaths.Count == 0) return;
+
+        foreach (var path in deniedPaths)
+        {
+            var parentPath = System.IO.Path.GetDirectoryName(path);
+            if (parentPath is null || !_nodeIndex.TryGetValue(parentPath, out var parentNode)) continue;
+
+            var deniedNode = FolderNode.CreateDenied(path);
+            parentNode.Children.Add(deniedNode);
+            deniedNode.Parent = parentNode;
+            deniedNode.PropertyChanged += OnFolderNodePropertyChanged;
+
+            // Keep denied node in sorted position alongside regular children
+            var view = CollectionViewSource.GetDefaultView(parentNode.Children);
+            view.SortDescriptions.Clear();
+            view.SortDescriptions.Add(new SortDescription(_activeSortProperty, _activeSortDirection));
         }
     }
 
