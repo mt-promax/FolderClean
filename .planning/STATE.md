@@ -1,14 +1,14 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.1
+milestone: v1.0
 milestone_name: Polish & UX
-status: ready_to_plan
-last_updated: "2026-02-28T00:00:00.000Z"
+status: unknown
+last_updated: "2026-02-28T02:48:47.083Z"
 progress:
-  total_phases: 2
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_phases: 4
+  completed_phases: 4
+  total_plans: 12
+  completed_plans: 12
 ---
 
 # Project State
@@ -61,6 +61,8 @@ Recent decisions affecting current work:
 - [Phase 03-04]: SharedSizeGroup="cbx" for checkbox column — Space key handler must target the CheckBox inside the template, not the TreeViewItem itself
 - [Phase 03-02]: UIOption.OnlyErrorDialogs used exclusively — Shift+Delete path must route through existing ConfirmDeleteDialog + ExecuteDeleteBatchAsync
 - [Pre-Phase 1]: Safety denylist is two-layer — keyboard Delete/Shift+Delete must respect same CanExecute guards as toolbar buttons
+- [Phase 04-keyboard-navigation]: Space handler targets FolderNode.IsChecked data model directly — avoids template-specific targeting and correctly triggers tri-state propagation
+- [Phase 04-keyboard-navigation]: Type-ahead scoped to siblings (same parent) only, e.Handled=true suppresses WPF native tree-wide type-ahead
 
 ### Pending Todos
 

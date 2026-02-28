@@ -9,11 +9,11 @@ Requirements for the Polish & UX milestone. Each maps to roadmap phases.
 
 ### Keyboard Navigation
 
-- [ ] **KBD-01**: User can navigate tree nodes with arrow keys (Up/Down move focus; Left collapses node or moves to parent; Right expands node or moves to first child)
-- [ ] **KBD-02**: User can toggle the checkbox on the focused node by pressing Space
-- [ ] **KBD-03**: User can send currently selected folders to the Recycle Bin by pressing Delete
-- [ ] **KBD-04**: User can permanently delete currently selected folders by pressing Shift+Delete (confirmation dialog appears, same as clicking the permanent delete button)
-- [ ] **KBD-05**: User can jump to the first sibling starting with a typed letter (type-ahead within current parent level only)
+- [x] **KBD-01**: User can navigate tree nodes with arrow keys (Up/Down move focus; Left collapses node or moves to parent; Right expands node or moves to first child)
+- [x] **KBD-02**: User can toggle the checkbox on the focused node by pressing Space
+- [x] **KBD-03**: User can send currently selected folders to the Recycle Bin by pressing Delete
+- [x] **KBD-04**: User can permanently delete currently selected folders by pressing Shift+Delete (confirmation dialog appears, same as clicking the permanent delete button)
+- [x] **KBD-05**: User can jump to the first sibling starting with a typed letter (type-ahead within current parent level only)
 
 ### Theming
 
@@ -52,11 +52,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| KBD-01 | Phase 4 | Pending |
-| KBD-02 | Phase 4 | Pending |
-| KBD-03 | Phase 4 | Pending |
-| KBD-04 | Phase 4 | Pending |
-| KBD-05 | Phase 4 | Pending |
+| KBD-01 | Phase 4 | Complete |
+| KBD-02 | Phase 4 | Complete |
+| KBD-03 | Phase 4 | Complete |
+| KBD-04 | Phase 4 | Complete |
+| KBD-05 | Phase 4 | Complete |
 | THEME-01 | Phase 5 | Pending |
 | THEME-02 | Phase 5 | Pending |
 | THEME-03 | Phase 5 | Pending |
