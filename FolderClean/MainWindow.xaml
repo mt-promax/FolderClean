@@ -204,14 +204,16 @@
                 </Grid>
 
                 <!-- Row 3: TreeView -->
-                <TreeView Grid.Row="3"
+                <TreeView x:Name="MyTreeView"
+                          Grid.Row="3"
                           ItemsSource="{Binding RootNodes}"
                           IsEnabled="{Binding IsTreeInteractive}"
                           VirtualizingStackPanel.IsVirtualizing="True"
                           VirtualizingStackPanel.VirtualizationMode="Recycling"
                           ScrollViewer.CanContentScroll="True"
                           ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                          BorderThickness="0">
+                          BorderThickness="0"
+                          PreviewKeyDown="MyTreeView_PreviewKeyDown">
 
                     <!-- Custom TreeViewItem template.
                          Removes the native expand toggle (which shifts content ~19px right,
