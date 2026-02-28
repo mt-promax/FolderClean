@@ -7,7 +7,9 @@
         Title="FolderClean"
         Width="960" Height="640"
         WindowStartupLocation="CenterScreen"
-        MinWidth="680" MinHeight="420">
+        MinWidth="680" MinHeight="420"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource PrimaryForegroundBrush}">
 
     <Window.DataContext>
         <vm:MainViewModel />
@@ -185,26 +187,31 @@
                             Command="{Binding SortCommand}" CommandParameter="DisplayName"
                             HorizontalContentAlignment="Left" Padding="6,4"
                             Background="Transparent" BorderThickness="0,0,1,1"
+                            Foreground="{DynamicResource ColumnHeaderForegroundBrush}"
                             FontWeight="SemiBold"/>
                     <Button Grid.Column="3" Content="Size"
                             Command="{Binding SortCommand}" CommandParameter="RecursiveSizeBytes"
                             HorizontalContentAlignment="Right" Padding="6,4"
                             Background="Transparent" BorderThickness="0,0,1,1"
+                            Foreground="{DynamicResource ColumnHeaderForegroundBrush}"
                             FontWeight="SemiBold"/>
                     <Button Grid.Column="4" Content="Files"
                             Command="{Binding SortCommand}" CommandParameter="RecursiveFileCount"
                             HorizontalContentAlignment="Right" Padding="6,4"
                             Background="Transparent" BorderThickness="0,0,1,1"
+                            Foreground="{DynamicResource ColumnHeaderForegroundBrush}"
                             FontWeight="SemiBold"/>
                     <Button Grid.Column="5" Content="Last Modified"
                             Command="{Binding SortCommand}" CommandParameter="LastModified"
                             HorizontalContentAlignment="Left" Padding="6,4"
                             Background="Transparent" BorderThickness="0,0,1,1"
+                            Foreground="{DynamicResource ColumnHeaderForegroundBrush}"
                             FontWeight="SemiBold"/>
                     <Button Grid.Column="6" Content="Type"
                             Command="{Binding SortCommand}" CommandParameter="TypeDisplay"
                             HorizontalContentAlignment="Left" Padding="6,4"
                             Background="Transparent" BorderThickness="0,0,0,1"
+                            Foreground="{DynamicResource ColumnHeaderForegroundBrush}"
                             FontWeight="SemiBold"/>
                 </Grid>
 
@@ -218,6 +225,8 @@
                           ScrollViewer.CanContentScroll="True"
                           ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                           BorderThickness="0"
+                          Background="{DynamicResource TreeBackgroundBrush}"
+                          Foreground="{DynamicResource PrimaryForegroundBrush}"
                           PreviewKeyDown="MyTreeView_PreviewKeyDown">
 
                     <!-- Custom TreeViewItem template.
