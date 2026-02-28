@@ -37,7 +37,10 @@ Full details: `.planning/milestones/v1.0-ROADMAP.md`
   3. Pressing Delete sends the currently checked folders to the Recycle Bin without a confirmation dialog (same behavior as clicking the Recycle toolbar button)
   4. Pressing Shift+Delete on the focused node opens the permanent-delete confirmation dialog (same behavior as clicking the Permanent Delete toolbar button)
   5. Typing a letter while the tree has focus jumps to the first sibling (within the same parent) whose name starts with that letter
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 04-01-PLAN.md — Wire PreviewKeyDown handler for Space, Delete, Shift+Delete, and letter type-ahead (KBD-01 through KBD-05)
 
 ### Phase 5: Theming & Session
 **Goal**: Users get a visually comfortable app that respects their Windows theme preference and resumes where they left off on every launch
@@ -57,5 +60,5 @@ Full details: `.planning/milestones/v1.0-ROADMAP.md`
 | 1. Foundation | v1.0 | 3/3 | Complete | 2026-02-25 |
 | 2. Browse & Scan | v1.0 | 4/4 | Complete | 2026-02-26 |
 | 3. Select & Delete | v1.0 | 4/4 | Complete | 2026-02-27 |
-| 4. Keyboard Navigation | v1.1 | 0/? | Not started | - |
+| 4. Keyboard Navigation | v1.1 | 0/1 | Planned | - |
 | 5. Theming & Session | v1.1 | 0/? | Not started | - |
