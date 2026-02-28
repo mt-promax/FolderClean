@@ -3,6 +3,7 @@
 ## Milestones
 
 - ✅ **v1.0 MVP** — Phases 1-3 (shipped 2026-02-27)
+- 🚧 **v1.1 Polish & UX** — Phases 4-5 (in progress)
 
 ## Phases
 
@@ -17,6 +18,38 @@ Full details: `.planning/milestones/v1.0-ROADMAP.md`
 
 </details>
 
+### 🚧 v1.1 Polish & UX (In Progress)
+
+**Milestone Goal:** Improve day-to-day usability with keyboard navigation, adaptive theming, and session continuity.
+
+- [ ] **Phase 4: Keyboard Navigation** - Full arrow-key, Space, Delete, and type-ahead navigation in the tree
+- [ ] **Phase 5: Theming & Session** - Dark/light theme with system-follow toggle and last-folder persistence
+
+## Phase Details
+
+### Phase 4: Keyboard Navigation
+**Goal**: Users can operate the entire tree without touching the mouse — navigating nodes, toggling selections, and triggering deletes from the keyboard
+**Depends on**: Phase 3 (tree and delete infrastructure complete)
+**Requirements**: KBD-01, KBD-02, KBD-03, KBD-04, KBD-05
+**Success Criteria** (what must be TRUE):
+  1. Pressing Up/Down moves focus between visible tree nodes; Left collapses an expanded node or moves to its parent; Right expands a collapsed node or moves to its first child
+  2. Pressing Space on a focused node toggles its checkbox — checking an unchecked node and unchecking a checked node — with the same tri-state propagation as mouse clicks
+  3. Pressing Delete sends the currently checked folders to the Recycle Bin without a confirmation dialog (same behavior as clicking the Recycle toolbar button)
+  4. Pressing Shift+Delete on the focused node opens the permanent-delete confirmation dialog (same behavior as clicking the Permanent Delete toolbar button)
+  5. Typing a letter while the tree has focus jumps to the first sibling (within the same parent) whose name starts with that letter
+**Plans**: TBD
+
+### Phase 5: Theming & Session
+**Goal**: Users get a visually comfortable app that respects their Windows theme preference and resumes where they left off on every launch
+**Depends on**: Phase 4
+**Requirements**: THEME-01, THEME-02, THEME-03, SESS-01, SESS-02
+**Success Criteria** (what must be TRUE):
+  1. On first launch with no saved preference the app applies the light or dark color scheme that matches the current Windows system theme
+  2. Clicking the theme toggle in the app cycles through System → Light → Dark modes and the UI redraws immediately with the selected palette
+  3. After setting a theme override and restarting the app the selected theme is applied on launch — the override survives restarts
+  4. After browsing a folder and closing the app the same root folder path is remembered — on next launch the app starts a scan of that path automatically without any user action
+**Plans**: TBD
+
 ## Progress
 
 | Phase | Milestone | Plans Complete | Status | Completed |
@@ -24,3 +57,5 @@ Full details: `.planning/milestones/v1.0-ROADMAP.md`
 | 1. Foundation | v1.0 | 3/3 | Complete | 2026-02-25 |
 | 2. Browse & Scan | v1.0 | 4/4 | Complete | 2026-02-26 |
 | 3. Select & Delete | v1.0 | 4/4 | Complete | 2026-02-27 |
+| 4. Keyboard Navigation | v1.1 | 0/? | Not started | - |
+| 5. Theming & Session | v1.1 | 0/? | Not started | - |
