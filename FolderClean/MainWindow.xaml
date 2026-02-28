@@ -89,7 +89,7 @@
                             Converter={StaticResource BoolToVisibility}}">
                 <TextBlock Text="Select a folder to scan and clean up"
                            FontSize="14"
-                           Foreground="#888888"
+                           Foreground="{DynamicResource EmptyStateForegroundBrush}"
                            HorizontalAlignment="Center"
                            Margin="0,0,0,16"/>
                 <Button Content="Browse folder..."
@@ -112,8 +112,8 @@
                 </Grid.RowDefinitions>
 
                 <!-- Row 0: Browse + Delete toolbar -->
-                <Border Grid.Row="0" Background="#F5F5F5"
-                        BorderBrush="#DDDDDD" BorderThickness="0,0,0,1">
+                <Border Grid.Row="0" Background="{DynamicResource ToolbarBackgroundBrush}"
+                        BorderBrush="{DynamicResource SeparatorBorderBrush}" BorderThickness="0,0,0,1">
                     <DockPanel>
                         <Button DockPanel.Dock="Left"
                                 Content="Browse folder..."
@@ -147,15 +147,15 @@
 
                 <!-- Row 1: Selection summary bar -->
                 <Border Grid.Row="1"
-                        Background="#EBF3FF"
-                        BorderBrush="#C8D8F0"
+                        Background="{DynamicResource SelectionBarBackgroundBrush}"
+                        BorderBrush="{DynamicResource SelectionBarBorderBrush}"
                         BorderThickness="0,0,0,1"
                         Padding="8,4"
                         Visibility="{Binding HasSelection,
                             Converter={StaticResource BoolToVisibility}}">
                     <TextBlock Text="{Binding SelectionSummaryText}"
                                FontWeight="SemiBold"
-                               Foreground="#1A5BB5"/>
+                               Foreground="{DynamicResource SelectionBarForegroundBrush}"/>
                 </Border>
 
                 <!-- Row 2: Column headers.
@@ -164,7 +164,7 @@
                        Col 1: Auto SharedSizeGroup="cbx"  — checkbox spacer (syncs with CheckBox in items)
                        Col 2: Name *
                        Col 3-6: fixed widths matching item columns -->
-                <Grid Grid.Row="2" Background="#F0F0F0">
+                <Grid Grid.Row="2" Background="{DynamicResource ColumnHeaderBackgroundBrush}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="19"/>
                         <ColumnDefinition Width="Auto" SharedSizeGroup="cbx"/>
@@ -174,8 +174,8 @@
                         <ColumnDefinition Width="160"/>
                         <ColumnDefinition Width="80"/>
                     </Grid.ColumnDefinitions>
-                    <Border Grid.Column="0" BorderBrush="#DDDDDD" BorderThickness="0,0,0,1"/>
-                    <Border Grid.Column="1" BorderBrush="#DDDDDD" BorderThickness="0,0,1,1"/>
+                    <Border Grid.Column="0" BorderBrush="{DynamicResource SeparatorBorderBrush}" BorderThickness="0,0,0,1"/>
+                    <Border Grid.Column="1" BorderBrush="{DynamicResource SeparatorBorderBrush}" BorderThickness="0,0,1,1"/>
                     <Button Grid.Column="2" Content="Name"
                             Command="{Binding SortCommand}" CommandParameter="DisplayName"
                             HorizontalContentAlignment="Left" Padding="6,4"
@@ -246,7 +246,7 @@
                                                 <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed"/>
                                             </Trigger>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="#E8F0FE"/>
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverBackgroundBrush}"/>
                                             </Trigger>
                                             <Trigger Property="IsSelected" Value="True">
                                                 <Setter TargetName="Bd" Property="Background"
@@ -310,7 +310,7 @@
                                                 <TextBlock x:Name="Ar"
                                                            Text="&#x25B6;"
                                                            FontSize="7"
-                                                           Foreground="#666666"
+                                                           Foreground="{DynamicResource ExpandArrowForegroundBrush}"
                                                            HorizontalAlignment="Center"
                                                            VerticalAlignment="Center"/>
                                             </Border>
@@ -347,7 +347,7 @@
                                             <Style TargetType="TextBlock">
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding IsSelectable}" Value="False">
-                                                        <Setter Property="Foreground" Value="#AAAAAA"/>
+                                                        <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -356,7 +356,7 @@
                                     <TextBlock Text="&#xE72E;"
                                                FontFamily="Segoe MDL2 Assets"
                                                FontSize="10"
-                                               Foreground="#AAAAAA"
+                                               Foreground="{DynamicResource DisabledForegroundBrush}"
                                                VerticalAlignment="Center"
                                                HorizontalAlignment="Right"
                                                Margin="0,0,4,0"
@@ -384,7 +384,7 @@
                                         <Style TargetType="TextBlock">
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsSelectable}" Value="False">
-                                                    <Setter Property="Foreground" Value="#AAAAAA"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
@@ -401,7 +401,7 @@
                                         <Style TargetType="TextBlock">
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsSelectable}" Value="False">
-                                                    <Setter Property="Foreground" Value="#AAAAAA"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
@@ -417,7 +417,7 @@
                                         <Style TargetType="TextBlock">
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsSelectable}" Value="False">
-                                                    <Setter Property="Foreground" Value="#AAAAAA"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
@@ -433,7 +433,7 @@
                                         <Style TargetType="TextBlock">
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsSelectable}" Value="False">
-                                                    <Setter Property="Foreground" Value="#AAAAAA"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
