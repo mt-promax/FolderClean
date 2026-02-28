@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Polish & UX
-status: in-progress
-last_updated: "2026-02-28T14:20:46Z"
+status: unknown
+last_updated: "2026-02-28T14:28:36.068Z"
 progress:
   total_phases: 5
   completed_phases: 4
-  total_plans: 13
-  completed_plans: 13
+  total_plans: 16
+  completed_plans: 14
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-02-28)
 ## Current Position
 
 Phase: 5 of 5 (Theming & Session)
-Plan: 1 of 3 complete — 05-01 done
+Plan: 2 of 3 complete — 05-01, 05-02 done
 Status: In progress — executing Phase 5 plans
-Last activity: 2026-02-28 — Phase 5 Plan 1 complete (theming/session foundation)
+Last activity: 2026-02-28 — Phase 5 Plan 2 complete (XAML theming wiring)
 
-Progress: [████████████████] Phase 5 in progress — Plan 1/3 done
+Progress: [████████████████] Phase 5 in progress — Plan 2/3 done
 
 ## Performance Metrics
 
@@ -44,10 +44,10 @@ Progress: [████████████████] Phase 5 in progress
 | 02-browse-and-scan | 4/4 done | 35 min | 9 min |
 | 03-select-and-delete | 4/4 done | ~40 min | ~10 min |
 | 04-keyboard-navigation | 1/1 done | 30 min | 30 min |
-| 05-theming-and-session | 1/3 done (plan 1 done) | 2 min | 2 min |
+| 05-theming-and-session | 2/3 done | 5 min | 2.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 5 min, 3 min, 8 min, 30 min
+- Last 5 plans: 5 min, 3 min, 8 min, 30 min, 2 min, 3 min
 - Trend: stable
 
 *Updated after each plan completion*
@@ -71,7 +71,9 @@ Recent decisions affecting current work:
 - [Phase 05-01]: Use LocalApplicationData (not Roaming AppData) for settings.json to avoid cross-machine sync issues
 - [Phase 05-01]: ThemeService.SwapCustomTheme() removes existing Themes/ entry by URI match — preserves converter MergedDictionaries, never calls Clear()
 - [Phase 05-01]: ThemeMode runtime API marked [Experimental] in .NET 9 — suppress WPF0001 with #pragma at usage site (not project-wide)
-- [Phase 05-01]: IsSystemDarkMode() reads Windows registry AppsUseLightTheme key (0=dark, >0=light) as independent fallback
+- [Phase 05-01]: IsSystemDarkMode() reads Windows registry AppsUseLightTheme key (0=dark, >0=light)
+- [Phase 05-02]: NoWarn WPF0001 project-wide (not per-file pragma) covers XAML-level ThemeMode attribute which cannot use C# pragma directives
+- [Phase 05-02]: Inline converters in Application.Resources must stay inside same ResourceDictionary root alongside MergedDictionaries block (not nested within it)
 
 ### Pending Todos
 
@@ -84,5 +86,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-28
-Stopped at: Completed 05-01-PLAN.md — AppSettings, SettingsService, ThemeService, Light.xaml, Dark.xaml created; ready for 05-02
+Stopped at: Completed 05-02-PLAN.md — App.xaml has ThemeMode=System + Themes/Light.xaml merged; MainWindow.xaml has zero hardcoded hex colors (all DynamicResource); ready for 05-03
 Resume file: none

@@ -67,4 +67,4 @@ Plans:
 | 2. Browse & Scan | v1.0 | 4/4 | Complete | 2026-02-26 |
 | 3. Select & Delete | v1.0 | 4/4 | Complete | 2026-02-27 |
 | 4. Keyboard Navigation | v1.1 | 1/1 | Complete | 2026-02-28 |
-| 5. Theming & Session | 1/4 | In Progress|  | - |
+| 5. Theming & Session | 2/4 | In Progress|  | - |
