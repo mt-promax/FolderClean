@@ -3,15 +3,21 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:FolderClean"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
-             StartupUri="MainWindow.xaml">
+             StartupUri="MainWindow.xaml"
+             ThemeMode="System">
     <Application.Resources>
-        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
-        <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
-
-        <!-- ColNameMinWidth: double — used for MinWidth (double property, safe) -->
-        <sys:Double x:Key="ColNameMinWidth">200</sys:Double>
-        <!-- ColSizeWidth/ColFilesWidth/ColModifiedWidth hardcoded in MainWindow.xaml:
-             sys:Double cannot be used for ColumnDefinition.Width (GridLength property) —
-             WPF SetValue does not apply TypeConverter for StaticResource values. -->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Light.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <!-- Inline converters and shared values — must stay outside MergedDictionaries -->
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
+            <!-- ColNameMinWidth: double — used for MinWidth (double property, safe) -->
+            <sys:Double x:Key="ColNameMinWidth">200</sys:Double>
+            <!-- ColSizeWidth/ColFilesWidth/ColModifiedWidth hardcoded in MainWindow.xaml:
+                 sys:Double cannot be used for ColumnDefinition.Width (GridLength property) —
+                 WPF SetValue does not apply TypeConverter for StaticResource values. -->
+        </ResourceDictionary>
     </Application.Resources>
 </Application>
