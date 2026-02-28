@@ -359,6 +359,7 @@
                                                Margin="2,0,0,0">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}"/>
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding IsSelectable}" Value="False">
                                                         <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
@@ -396,6 +397,7 @@
                                            TextTrimming="CharacterEllipsis">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}"/>
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsSelectable}" Value="False">
                                                     <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
@@ -413,6 +415,7 @@
                                            TextTrimming="CharacterEllipsis">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}"/>
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsSelectable}" Value="False">
                                                     <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
@@ -429,6 +432,7 @@
                                            TextTrimming="CharacterEllipsis">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}"/>
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsSelectable}" Value="False">
                                                     <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
@@ -445,6 +449,7 @@
                                            TextTrimming="CharacterEllipsis">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}"/>
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsSelectable}" Value="False">
                                                     <Setter Property="Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
