@@ -75,13 +75,19 @@ public partial class MainWindow : Window
             ? (IEnumerable<FolderNode>)parent.Children
             : vm.RootNodes;
 
-        var target = siblings.FirstOrDefault(n =>
-            n.DisplayName.StartsWith(ch.ToString(), StringComparison.OrdinalIgnoreCase));
+        var matches = siblings
+            .Where(n => n.DisplayName.StartsWith(ch.ToString(), StringComparison.OrdinalIgnoreCase))
+            .ToList();
 
         // Always suppress WPF's native type-ahead (which searches all descendants, not siblings-only)
         e.Handled = true;
 
-        if (target is null) return;
+        if (matches.Count == 0) return;
+
+        // If currently on a match, advance to the next one (cycles back to first at end).
+        // If not on a match, jump to the first match.
+        var currentIndex = selectedNode is not null ? matches.IndexOf(selectedNode) : -1;
+        var target = matches[(currentIndex + 1) % matches.Count];
 
         var container = GetContainerForNode(target, selectedNode?.Parent);
         if (container is not null)
