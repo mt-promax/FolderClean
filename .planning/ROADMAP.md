@@ -3,7 +3,7 @@
 ## Milestones
 
 - ✅ **v1.0 MVP** — Phases 1-3 (shipped 2026-02-27)
-- 🚧 **v1.1 Polish & UX** — Phases 4-5 (in progress)
+- ✅ **v1.1 Polish & UX** — Phases 4-5 (shipped 2026-03-01)
 
 ## Phases
 
@@ -18,12 +18,12 @@ Full details: `.planning/milestones/v1.0-ROADMAP.md`
 
 </details>
 
-### 🚧 v1.1 Polish & UX (In Progress)
+### ✅ v1.1 Polish & UX (SHIPPED 2026-03-01)
 
 **Milestone Goal:** Improve day-to-day usability with keyboard navigation, adaptive theming, and session continuity.
 
 - [x] **Phase 4: Keyboard Navigation** - Full arrow-key, Space, Delete, and type-ahead navigation in the tree (completed 2026-02-28)
-- [ ] **Phase 5: Theming & Session** - Dark/light theme with system-follow toggle and last-folder persistence
+- [x] **Phase 5: Theming & Session** - Dark/light theme with system-follow toggle and last-folder persistence (completed 2026-03-01)
 
 ## Phase Details
 
@@ -54,10 +54,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — Create AppSettings model, SettingsService, ThemeService, Light.xaml, and Dark.xaml (foundation layer)
-- [ ] 05-02-PLAN.md — Add ThemeMode to App.xaml, suppress WPF0001 in csproj, replace all hardcoded hex colors in MainWindow.xaml with DynamicResource keys
-- [ ] 05-03-PLAN.md — Wire App.xaml.cs lifecycle (OnStartup/OnExit), add CycleThemeCommand and StartScanFromPath to MainViewModel, add theme toggle button to toolbar
-- [ ] 05-04-PLAN.md — Human verify all 5 theming and session behaviors (system follow, toggle, persistence, session restore)
+- [x] 05-01-PLAN.md — Create AppSettings model, SettingsService, ThemeService, Light.xaml, and Dark.xaml (foundation layer)
+- [x] 05-02-PLAN.md — Add ThemeMode to App.xaml, suppress WPF0001 in csproj, replace all hardcoded hex colors in MainWindow.xaml with DynamicResource keys
+- [x] 05-03-PLAN.md — Wire App.xaml.cs lifecycle (OnStartup/OnExit), add CycleThemeCommand and StartScanFromPath to MainViewModel, add theme toggle button to toolbar
+- [x] 05-04-PLAN.md — Human verify all 5 theming and session behaviors (system follow, toggle, persistence, session restore)
 
 ## Progress
 
@@ -67,4 +67,4 @@ Plans:
 | 2. Browse & Scan | v1.0 | 4/4 | Complete | 2026-02-26 |
 | 3. Select & Delete | v1.0 | 4/4 | Complete | 2026-02-27 |
 | 4. Keyboard Navigation | v1.1 | 1/1 | Complete | 2026-02-28 |
-| 5. Theming & Session | 2/4 | In Progress|  | - |
+| 5. Theming & Session | v1.1 | 4/4 | Complete | 2026-03-01 |
