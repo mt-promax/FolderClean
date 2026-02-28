@@ -17,14 +17,14 @@ Requirements for the Polish & UX milestone. Each maps to roadmap phases.
 
 ### Theming
 
-- [ ] **THEME-01**: App automatically applies light or dark theme matching the Windows system setting on launch
-- [ ] **THEME-02**: User can override the system theme via an in-app toggle (cycles: System → Light → Dark)
-- [ ] **THEME-03**: User's theme override preference persists across app restarts
+- [x] **THEME-01**: App automatically applies light or dark theme matching the Windows system setting on launch
+- [x] **THEME-02**: User can override the system theme via an in-app toggle (cycles: System → Light → Dark)
+- [x] **THEME-03**: User's theme override preference persists across app restarts
 
 ### Session Continuity
 
-- [ ] **SESS-01**: App remembers the last browsed root folder path across restarts
-- [ ] **SESS-02**: On next launch, app automatically starts a scan of the remembered root path
+- [x] **SESS-01**: App remembers the last browsed root folder path across restarts
+- [x] **SESS-02**: On next launch, app automatically starts a scan of the remembered root path
 
 ## Future Requirements (v1.2+)
 
@@ -57,11 +57,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | KBD-03 | Phase 4 | Complete |
 | KBD-04 | Phase 4 | Complete |
 | KBD-05 | Phase 4 | Complete |
-| THEME-01 | Phase 5 | Pending |
-| THEME-02 | Phase 5 | Pending |
-| THEME-03 | Phase 5 | Pending |
-| SESS-01 | Phase 5 | Pending |
-| SESS-02 | Phase 5 | Pending |
+| THEME-01 | Phase 5 | Complete |
+| THEME-02 | Phase 5 | Complete |
+| THEME-03 | Phase 5 | Complete |
+| SESS-01 | Phase 5 | Complete |
+| SESS-02 | Phase 5 | Complete |
 
 **Coverage:**
 - v1.1 requirements: 10 total

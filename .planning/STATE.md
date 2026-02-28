@@ -1,14 +1,14 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.0
+milestone: v1.1
 milestone_name: Polish & UX
-status: unknown
-last_updated: "2026-02-28T13:19:46.257Z"
+status: in-progress
+last_updated: "2026-02-28T14:20:46Z"
 progress:
-  total_phases: 4
+  total_phases: 5
   completed_phases: 4
-  total_plans: 12
-  completed_plans: 12
+  total_plans: 13
+  completed_plans: 13
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-02-28)
 ## Current Position
 
 Phase: 5 of 5 (Theming & Session)
-Plan: 0 of ? — not yet planned
-Status: Ready to plan Phase 5
-Last activity: 2026-02-28 — Phase 4 Keyboard Navigation complete (human-verified)
+Plan: 1 of 3 complete — 05-01 done
+Status: In progress — executing Phase 5 plans
+Last activity: 2026-02-28 — Phase 5 Plan 1 complete (theming/session foundation)
 
-Progress: [████████████████] Phase 4 complete — Phase 5 next
+Progress: [████████████████] Phase 5 in progress — Plan 1/3 done
 
 ## Performance Metrics
 
@@ -44,6 +44,7 @@ Progress: [████████████████] Phase 4 complete �
 | 02-browse-and-scan | 4/4 done | 35 min | 9 min |
 | 03-select-and-delete | 4/4 done | ~40 min | ~10 min |
 | 04-keyboard-navigation | 1/1 done | 30 min | 30 min |
+| 05-theming-and-session | 1/3 done (plan 1 done) | 2 min | 2 min |
 
 **Recent Trend:**
 - Last 5 plans: 3 min, 5 min, 3 min, 8 min, 30 min
@@ -67,6 +68,10 @@ Recent decisions affecting current work:
 - [Phase 04-keyboard-navigation]: Type-ahead cycles through multiple matches on repeated keypress — wraps at end of match list
 - [Phase 04-keyboard-navigation]: CheckBox Focusable=False in ControlTemplate prevents arrow key focus from entering checkbox instead of advancing to next node
 - [Phase 04-keyboard-navigation]: GetContainerForNode walks full ancestor chain level-by-level for correct container resolution at any nesting depth
+- [Phase 05-01]: Use LocalApplicationData (not Roaming AppData) for settings.json to avoid cross-machine sync issues
+- [Phase 05-01]: ThemeService.SwapCustomTheme() removes existing Themes/ entry by URI match — preserves converter MergedDictionaries, never calls Clear()
+- [Phase 05-01]: ThemeMode runtime API marked [Experimental] in .NET 9 — suppress WPF0001 with #pragma at usage site (not project-wide)
+- [Phase 05-01]: IsSystemDarkMode() reads Windows registry AppsUseLightTheme key (0=dark, >0=light) as independent fallback
 
 ### Pending Todos
 
@@ -79,5 +84,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-28
-Stopped at: Completed 04-01-PLAN.md — Phase 4 Keyboard Navigation fully complete and human-verified; ready to plan Phase 5
+Stopped at: Completed 05-01-PLAN.md — AppSettings, SettingsService, ThemeService, Light.xaml, Dark.xaml created; ready for 05-02
 Resume file: none
