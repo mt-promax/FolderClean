@@ -51,7 +51,13 @@ Plans:
   2. Clicking the theme toggle in the app cycles through System → Light → Dark modes and the UI redraws immediately with the selected palette
   3. After setting a theme override and restarting the app the selected theme is applied on launch — the override survives restarts
   4. After browsing a folder and closing the app the same root folder path is remembered — on next launch the app starts a scan of that path automatically without any user action
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — Create AppSettings model, SettingsService, ThemeService, Light.xaml, and Dark.xaml (foundation layer)
+- [ ] 05-02-PLAN.md — Add ThemeMode to App.xaml, suppress WPF0001 in csproj, replace all hardcoded hex colors in MainWindow.xaml with DynamicResource keys
+- [ ] 05-03-PLAN.md — Wire App.xaml.cs lifecycle (OnStartup/OnExit), add CycleThemeCommand and StartScanFromPath to MainViewModel, add theme toggle button to toolbar
+- [ ] 05-04-PLAN.md — Human verify all 5 theming and session behaviors (system follow, toggle, persistence, session restore)
 
 ## Progress
 
@@ -61,4 +67,4 @@ Plans:
 | 2. Browse & Scan | v1.0 | 4/4 | Complete | 2026-02-26 |
 | 3. Select & Delete | v1.0 | 4/4 | Complete | 2026-02-27 |
 | 4. Keyboard Navigation | v1.1 | 1/1 | Complete | 2026-02-28 |
-| 5. Theming & Session | v1.1 | 0/? | Not started | - |
+| 5. Theming & Session | v1.1 | 0/4 | Not started | - |
