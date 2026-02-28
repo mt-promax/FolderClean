@@ -115,6 +115,11 @@
                 <Border Grid.Row="0" Background="{DynamicResource ToolbarBackgroundBrush}"
                         BorderBrush="{DynamicResource SeparatorBorderBrush}" BorderThickness="0,0,0,1">
                     <DockPanel>
+                        <Button DockPanel.Dock="Right"
+                                Content="{Binding CurrentThemeLabel}"
+                                Command="{Binding CycleThemeCommand}"
+                                ToolTip="Cycle theme: System → Light → Dark"
+                                Margin="4,3,6,3" Padding="10,3"/>
                         <Button DockPanel.Dock="Left"
                                 Content="Browse folder..."
                                 Command="{Binding BrowseFolderCommand}"

@@ -155,6 +155,61 @@ public partial class MainViewModel : ObservableObject
     /// CRITICAL: Call ShowDialog() BEFORE any await — RelayCommand invokes on UI thread,
     /// but await yields the thread. ShowDialog after await = potential non-STA thread crash.
     /// </summary>
+    /// <summary>
+    /// Cycles through System → Light → Dark → System.
+    /// Updates App.Settings.ThemePreference, applies the theme immediately,
+    /// saves settings (THEME-03: persists on toggle, not just on exit),
+    /// and raises property changed for CurrentThemeLabel.
+    /// </summary>
+    [RelayCommand]
+    private void CycleTheme()
+    {
+        App.Settings.ThemePreference = App.Settings.ThemePreference switch
+        {
+            ThemePreference.System => ThemePreference.Light,
+            ThemePreference.Light  => ThemePreference.Dark,
+            ThemePreference.Dark   => ThemePreference.System,
+            _                      => ThemePreference.System
+        };
+        ThemeService.Apply(App.Settings.ThemePreference);
+        SettingsService.Save(App.Settings);
+        OnPropertyChanged(nameof(CurrentThemeLabel));
+    }
+
+    /// <summary>
+    /// Displays the current theme mode in the toolbar toggle button.
+    /// Updates when CycleThemeCommand runs.
+    /// </summary>
+    public string CurrentThemeLabel => App.Settings.ThemePreference.ToString();
+
+    /// <summary>
+    /// Entry point for session restore (SESS-02). Called from App.OnStartup
+    /// after the window is shown. Does not show a folder picker dialog.
+    /// Mirrors the setup steps from BrowseFolderAsync.
+    /// </summary>
+    public async void StartScanFromPath(string path)
+    {
+        _pauseGate.Set();
+        _scanCts?.Cancel();
+        _scanCts?.Dispose();
+
+        _currentPath = path;
+        App.Settings.LastPath = path;
+
+        RootNodes.Clear();
+        _nodeIndex = null;
+        IsEmptyState = false;
+        IsPaused = false;
+        SelectedCount = 0;
+        SelectedSizeBytes = 0;
+        FailedCount = 0;
+        IsRescanPromptVisible = false;
+        _lastDeleteResults = null;
+
+        _scanCts = new CancellationTokenSource();
+        await StartScanAsync(path, _scanCts.Token);
+    }
+
     [RelayCommand]
     private async Task BrowseFolderAsync()
     {
@@ -176,6 +231,7 @@ public partial class MainViewModel : ObservableObject
 
         string selectedPath = dialog.FolderName;
         _currentPath = selectedPath;
+        App.Settings.LastPath = selectedPath;  // SESS-01: persist last path
 
         // Reset state for new scan
         RootNodes.Clear();
