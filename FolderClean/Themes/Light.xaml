@@ -1,0 +1,13 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="ToolbarBackgroundBrush"      Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="SeparatorBorderBrush"        Color="#DDDDDD"/>
+    <SolidColorBrush x:Key="SelectionBarBackgroundBrush" Color="#EBF3FF"/>
+    <SolidColorBrush x:Key="SelectionBarBorderBrush"     Color="#C8D8F0"/>
+    <SolidColorBrush x:Key="SelectionBarForegroundBrush" Color="#1A5BB5"/>
+    <SolidColorBrush x:Key="ColumnHeaderBackgroundBrush" Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="EmptyStateForegroundBrush"   Color="#888888"/>
+    <SolidColorBrush x:Key="ExpandArrowForegroundBrush"  Color="#666666"/>
+    <SolidColorBrush x:Key="DisabledForegroundBrush"     Color="#AAAAAA"/>
+    <SolidColorBrush x:Key="HoverBackgroundBrush"        Color="#E8F0FE"/>
+</ResourceDictionary>
