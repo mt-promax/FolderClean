@@ -40,7 +40,7 @@ Full details: `.planning/milestones/v1.0-ROADMAP.md`
 **Plans**: 1 plan
 
 Plans:
-- [ ] 04-01-PLAN.md — Wire PreviewKeyDown handler for Space, Delete, Shift+Delete, and letter type-ahead (KBD-01 through KBD-05)
+- [x] 04-01-PLAN.md — Wire PreviewKeyDown handler for Space, Delete, Shift+Delete, and letter type-ahead (KBD-01 through KBD-05)
 
 ### Phase 5: Theming & Session
 **Goal**: Users get a visually comfortable app that respects their Windows theme preference and resumes where they left off on every launch
@@ -60,5 +60,5 @@ Plans:
 | 1. Foundation | v1.0 | 3/3 | Complete | 2026-02-25 |
 | 2. Browse & Scan | v1.0 | 4/4 | Complete | 2026-02-26 |
 | 3. Select & Delete | v1.0 | 4/4 | Complete | 2026-02-27 |
-| 4. Keyboard Navigation | 1/1 | Complete   | 2026-02-28 | - |
+| 4. Keyboard Navigation | v1.1 | 1/1 | Complete | 2026-02-28 |
 | 5. Theming & Session | v1.1 | 0/? | Not started | - |
