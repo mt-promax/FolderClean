@@ -8,6 +8,15 @@ A Windows desktop application for cleaning up folder clutter. Users browse their
 
 Select multiple folders at once and delete them in one action — eliminating the tedium of removing them one by one through File Explorer.
 
+## Current Milestone: v1.1 Polish & UX
+
+**Goal:** Improve day-to-day usability with keyboard navigation, adaptive theming, and session continuity.
+
+**Target features:**
+- Full keyboard navigation (arrows, Space, Delete/Shift+Delete, type-ahead jump)
+- Dark/light theme following Windows system setting with in-app override toggle
+- Remember and auto-resume last browsed folder on launch
+
 ## Requirements
 
 ### Validated
@@ -23,11 +32,14 @@ Select multiple folders at once and delete them in one action — eliminating th
 - ✓ Protected system paths (Windows, Program Files, AppData) cannot be selected for deletion — v1.0 (SafetyService exact-path denylist, two-layer guard)
 - ✓ Access-denied folders during scan appear as greyed-out nodes with a lock icon — v1.0 (FolderNode.CreateDenied, AddDeniedNodesToTree)
 
-### Active
+### Active (v1.1 scope)
 
-- [ ] Keyboard shortcuts (Delete key to delete, Space to toggle selection) — PLSH-01
-- [ ] Dark mode support — PLSH-02
-- [ ] Remember last scan root directory across app restarts — PLSH-03
+- [ ] Full keyboard navigation (arrows, Space, Delete/Shift+Delete, type-ahead) — PLSH-01
+- [ ] Dark/light theme with system-follow and in-app override toggle — PLSH-02
+- [ ] Remember last scan root and auto-resume on launch — PLSH-03
+
+### Future (v1.2+)
+
 - [ ] Excluded path/pattern filter (skip node_modules, .git, bin, obj) — PWRU-01
 - [ ] Undo last Recycle Bin delete (restore from shell) — PWRU-02
 
@@ -72,4 +84,4 @@ Select multiple folders at once and delete them in one action — eliminating th
 | SharedSizeGroup="cbx" + custom ControlTemplate | Column alignment between header and HierarchicalDataTemplate rows | ✓ Good — pixel-perfect alignment; complex but necessary |
 
 ---
-*Last updated: 2026-02-28 after v1.0 milestone*
+*Last updated: 2026-02-28 after v1.1 milestone started*
