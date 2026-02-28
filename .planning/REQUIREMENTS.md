@@ -1,72 +1,50 @@
 # Requirements: FolderClean
 
-**Defined:** 2026-02-24
+**Defined:** 2026-02-28
 **Core Value:** Select multiple folders at once and delete them in one action — eliminating the tedium of removing them one by one through File Explorer.
 
-## v1 Requirements
+## v1.1 Requirements
 
-### Navigation
+Requirements for the Polish & UX milestone. Each maps to roadmap phases.
 
-- [x] **NAVG-01**: User can open a folder picker dialog to select a starting directory to scan
-- [x] **NAVG-02**: User can browse folders in a collapsible tree view
+### Keyboard Navigation
 
-### Scan & Display
+- [ ] **KBD-01**: User can navigate tree nodes with arrow keys (Up/Down move focus; Left collapses node or moves to parent; Right expands node or moves to first child)
+- [ ] **KBD-02**: User can toggle the checkbox on the focused node by pressing Space
+- [ ] **KBD-03**: User can send currently selected folders to the Recycle Bin by pressing Delete
+- [ ] **KBD-04**: User can permanently delete currently selected folders by pressing Shift+Delete (confirmation dialog appears, same as clicking the permanent delete button)
+- [ ] **KBD-05**: User can jump to the first sibling starting with a typed letter (type-ahead within current parent level only)
 
-- [x] **SCAN-01**: Tree view displays folder size per node
-- [x] **SCAN-02**: Tree view displays file count per node
-- [x] **SCAN-03**: Tree view displays last modified date and time per folder
-- [x] **SCAN-04**: Progress indicator is shown while scanning is in progress
-- [x] **SCAN-05**: Folder sizes update progressively in real-time as the scan proceeds
+### Theming
 
-### Sorting
+- [ ] **THEME-01**: App automatically applies light or dark theme matching the Windows system setting on launch
+- [ ] **THEME-02**: User can override the system theme via an in-app toggle (cycles: System → Light → Dark)
+- [ ] **THEME-03**: User's theme override preference persists across app restarts
 
-- [x] **SORT-01**: User can sort folders by size (largest first / smallest first)
-- [x] **SORT-02**: User can sort folders by last modified date
-- [x] **SORT-03**: User can sort folders by name (A–Z / Z–A)
+### Session Continuity
 
-### Selection
+- [ ] **SESS-01**: App remembers the last browsed root folder path across restarts
+- [ ] **SESS-02**: On next launch, app automatically starts a scan of the remembered root path
 
-- [x] **SELC-01**: User can select multiple folders via checkboxes in the tree view
-- [x] **SELC-02**: Checking a parent folder checks all its children; unchecking a child marks the parent as indeterminate (tri-state)
-- [x] **SELC-03**: A summary bar shows total selected folder count and combined size to be freed
+## Future Requirements (v1.2+)
 
-### Deletion
+### Power User Workflows
 
-- [x] **DELT-01**: User can send selected folders to the Recycle Bin
-- [x] **DELT-02**: User can permanently delete selected folders
-- [x] **DELT-03**: Before permanent delete, a confirmation dialog lists all selected folders with sizes and requires explicit approval
-- [x] **DELT-04**: Progress indicator is shown per folder during deletion
-- [x] **DELT-05**: Deletion errors (permission denied, locked files) never pause or abort the process — all errors are collected silently and presented in a results summary only after all deletions complete
-
-### Safety
-
-- [x] **SAFE-01**: Protected system paths (e.g. C:\Windows, C:\Program Files, C:\Users\[user]\AppData) cannot be selected for deletion
-- [x] **SAFE-02**: Access and permission errors during scan are handled gracefully — affected folders are skipped with a visible indicator, not a crash
-
-## v2 Requirements
-
-### Polish
-
-- **PLSH-01**: Keyboard shortcuts (Delete key to delete, Space to toggle selection, arrow navigation)
-- **PLSH-02**: Dark mode support
-- **PLSH-03**: Remember last scan root directory across app restarts
-
-### Power User
-
-- **PWRU-01**: Excluded paths / pattern filter (e.g. skip node_modules, .git, bin, obj)
-- **PWRU-02**: Undo last delete for Recycle Bin operations (restore from shell)
+- **PWRU-01**: User can define excluded path/pattern filters (skip node_modules, .git, bin, obj during scan)
+- **PWRU-02**: User can undo the last Recycle Bin delete (restore from shell)
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
-| File-level selection/deletion | Folder-level only; file management is a different UX problem |
-| Network drive browsing | UNC paths, latency, and Recycle Bin behavior differ significantly |
-| Scheduled/automated deletion | High data loss risk; manual trigger only |
-| Duplicate file finder | Separate product category; would dilute focus |
-| Registry cleaner | No benefit in modern Windows; system damage risk |
-| Cloud storage integration | Out-of-scope dependencies for v1 |
-| Mac/Linux support | WPF is Windows-only by design |
+| File-level selection/deletion | Folder-level only for this tool |
+| Scheduled or automated deletion | Manual trigger only |
+| Mac/Linux support | Windows only (WPF) |
+| Network drive browsing | UNC paths and Recycle Bin behavior differ significantly |
+| Duplicate file finder | Separate product category |
+| Registry cleaner | System damage risk; no benefit in modern Windows |
+| Cloud storage integration | Out-of-scope dependencies |
+| Full session restore (selections + sort state) | Last path only; restoring checkbox state across filesystem changes is error-prone |
 
 ## Traceability
 
@@ -74,32 +52,22 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| NAVG-01 | Phase 2 | Complete (02-03) |
-| NAVG-02 | Phase 2 | Complete (02-01) |
-| SCAN-01 | Phase 2 | Complete (02-01) |
-| SCAN-02 | Phase 2 | Complete (02-01) |
-| SCAN-03 | Phase 2 | Complete (02-01) |
-| SCAN-04 | Phase 1 | Complete |
-| SCAN-05 | Phase 1 | Complete |
-| SORT-01 | Phase 2 | Complete (02-03) |
-| SORT-02 | Phase 2 | Complete (02-03) |
-| SORT-03 | Phase 2 | Complete (02-03) |
-| SELC-01 | Phase 3 | Complete |
-| SELC-02 | Phase 3 | Complete |
-| SELC-03 | Phase 3 | Complete |
-| DELT-01 | Phase 3 | Complete |
-| DELT-02 | Phase 3 | Complete |
-| DELT-03 | Phase 3 | Complete |
-| DELT-04 | Phase 3 | Complete |
-| DELT-05 | Phase 3 | Complete |
-| SAFE-01 | Phase 1 | Complete |
-| SAFE-02 | Phase 1 | Complete |
+| KBD-01 | — | Pending |
+| KBD-02 | — | Pending |
+| KBD-03 | — | Pending |
+| KBD-04 | — | Pending |
+| KBD-05 | — | Pending |
+| THEME-01 | — | Pending |
+| THEME-02 | — | Pending |
+| THEME-03 | — | Pending |
+| SESS-01 | — | Pending |
+| SESS-02 | — | Pending |
 
 **Coverage:**
-- v1 requirements: 20 total
-- Mapped to phases: 20
-- Unmapped: 0
+- v1.1 requirements: 10 total
+- Mapped to phases: 0
+- Unmapped: 10 ⚠️
 
 ---
-*Requirements defined: 2026-02-24*
-*Last updated: 2026-02-25 after 02-03 — NAVG-01, SORT-01, SORT-02, SORT-03 marked complete*
+*Requirements defined: 2026-02-28*
+*Last updated: 2026-02-28 after initial v1.1 definition*
