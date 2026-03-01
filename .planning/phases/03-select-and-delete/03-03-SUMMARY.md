@@ -122,6 +122,21 @@ None - no external service configuration required.
 - Plan 04 (MainWindow.xaml) can now bind: SelectionSummaryText, SendToRecycleBinCommand, DeletePermanentlyCommand, CancelDeleteCommand, SkipRescanCommand, ShowErrorDetailsCommand, IsRescanPromptVisible, IsFailedCountVisible, FailedCount, IsDeleteProgressVisible, IsTreeInteractive.
 - No blockers. Views/ConfirmDeleteDialog and Views/ErrorDetailDialog compile and are wired into ViewModel.
 
+## Self-Check: PASSED
+
+All files confirmed present:
+- FOUND: FolderClean/ViewModels/MainViewModel.cs
+- FOUND: FolderClean/Views/ConfirmDeleteDialog.xaml
+- FOUND: FolderClean/Views/ConfirmDeleteDialog.xaml.cs
+- FOUND: FolderClean/Views/ErrorDetailDialog.xaml
+- FOUND: FolderClean/Views/ErrorDetailDialog.xaml.cs
+- FOUND: .planning/phases/03-select-and-delete/03-03-SUMMARY.md
+
+All commits confirmed present:
+- FOUND: b1bd2a4 (Task 1: MainViewModel delete workflow)
+- FOUND: 68b2f79 (Task 2: ConfirmDeleteDialog and ErrorDetailDialog)
+- FOUND: 1486891 (docs: plan metadata)
+
 ---
 *Phase: 03-select-and-delete*
 *Completed: 2026-02-27*
