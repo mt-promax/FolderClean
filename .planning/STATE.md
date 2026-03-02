@@ -2,8 +2,8 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Polish & UX
-status: unknown
-last_updated: "2026-03-01T00:01:48.332Z"
+status: complete
+last_updated: "2026-03-03T00:00:00.000Z"
 progress:
   total_phases: 5
   completed_phases: 5
@@ -15,10 +15,10 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-02-28)
+See: .planning/PROJECT.md (updated 2026-03-03)
 
 **Core value:** Select multiple folders at once and delete them in one action — eliminating the tedium of removing them one by one through File Explorer.
-**Current focus:** v1.1 milestone complete — all phases done
+**Current focus:** Between milestones — v1.1 archived, ready for /gsd:new-milestone
 
 ## Current Position
 
