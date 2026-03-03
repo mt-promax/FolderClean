@@ -1,0 +1,17 @@
+# GSD planning files (local workflow only)
+.planning/
+
+# .NET build output
+FolderClean/bin/
+FolderClean/obj/
+
+# Visual Studio
+.vs/
+*.user
+
+# Rider
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
